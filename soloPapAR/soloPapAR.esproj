@@ -47,8 +47,8 @@ metaInfo:
     build: 0
   documentId: df2e1f9d-205d-4788-918a-3246603fba9b
   originalDocumentId: df2e1f9d-205d-4788-918a-3246603fba9b
-  packageId: ""
-  packageVersion: ""
+  packageId: com.claimar.mylens
+  packageVersion: 1.0.0
   spkPrivilegeLevel: Generic
   gluboEnabled: false
 targetPlatform: Spectacles

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-**soloPapAR** is a Paper.io-inspired AR game for **Snap Spectacles** (AR glasses), built in **Snap Lens Studio 5.12.1** using **TypeScript**. Players physically walk in the real world to stake trails, loop back to their own territory, and convert the enclosed area into permanent claims. The AR grid and all player objects are overlaid on the physical world at 1:1 scale (2 meters per cell). Stepping on another player's stake trail kills its owner; a killed player (or one who leaves) is cleaned up on every client, then — after a 3-second respawn countdown — rejoins with a fresh home claim.
+**ClaimAR** (lens name; the project/folder is still called `soloPapAR`, formerly "PapAR") is a territory-claiming AR game for **Snap Spectacles** (AR glasses), built in **Snap Lens Studio 5.25** (upgraded in place from 5.15.4 in Dec 2026 — see `RELEASE.md` §6) using **TypeScript**. Don't describe it as "Paper.io"-anything in player-facing text, listings, or docs (trademark — see Lens Publication below). Players physically walk in the real world to stake trails, loop back to their own territory, and convert the enclosed area into permanent claims. The AR grid and all player objects are overlaid on the physical world at 1:1 scale (2 meters per cell). Stepping on another player's stake trail kills its owner; a killed player (or one who leaves) is cleaned up on every client, then — after a 3-second respawn countdown — rejoins with a fresh home claim.
 
 There are no CLI build commands. Development happens by opening `soloPapAR.esproj` in Lens Studio and previewing on a Spectacles device or the built-in emulator. All non-TypeScript assets (prefabs, materials, shaders, `.meta` files) are managed entirely within the Lens Studio IDE; most are binary or Lens Studio YAML and should not be hand-edited.
 
@@ -28,10 +28,17 @@ soloPapAR/
 │   │   ├── Volumes/
 │   │   │   ├── P1–P5 ClaimCube / StakeCube / StakePillar  (.prefab)
 │   │   │   ├── Materials/         # P1–P5 Claim / Stake / Pillar materials (.mat)
-│   │   │   └── Shaders/           # P1–P5 Claim / Stake / Pillar shaders (.ss_graph)
-│   │   └── GameLocation.location  # Snap location anchor asset
-│   └── ...                        # HDR env, device camera texture, base image
-└── SpectaclesSyncKit.lspkg/       # Networking package (imported as package, not asset)
+│   │   │   └── Shaders/           # P1–P5 Claim / Stake / Pillar shaders (.graphShader since 5.25; were .ss_graph)
+│   │   (GameLocation.location was DELETED — never re-add a LocationAsset; see Lens Publication)
+│   ├── ...                        # HDR env, device camera texture, base image
+│   └── SpectaclesSyncKit.lspkg/   # Networking package — UNPACKED for editing, with local 5.25 patches (RELEASE.md §6)
+├── Packages/SpectaclesInteractionKit.lspkg   # ZIP archive — unzip to grep
+├── RELEASE.md                     # Publishing runbook + polish checklist (SPECS portal) — start here for releases
+├── KNOWN_ISSUES.md                # Defect / tech-debt register
+├── icon.png                       # Lens icon
+└── signing_key.pem, spk_debug_key.pem   # SPK signing keys — git-ignored, NEVER commit/paste/log
+
+../docs/terms.md, ../docs/privacy.md   # ClaimAR Terms of Service + Privacy Policy (repo root, GitHub Pages)
 ```
 
 ---
@@ -486,7 +493,7 @@ Located in `Assets/GrantWork/Volumes/`:
 
 **Pillar shaders** (`P{n}pillar.ss_graph`): Identical structure to stake shaders — flat `Custom Color` → `FinalColor`. Minimal node graph.
 
-All shaders use `SystemID = dev.snap.shaders`, Lens Studio's built-in shader graph system. The `.ss_graph` files are binary (not human-readable text) and must be edited in Lens Studio's Shader Graph editor.
+**Since the 5.25 upgrade the files are `P{n}claim.graphShader` / `P{n}stake.graphShader` / `P{n}pillar.graphShader`** (Lens Studio converted them; the `.ss_graph` names in the table above are the pre-upgrade names). All shaders use `SystemID = dev.snap.shaders`, Lens Studio's built-in shader graph system. The `.ss_graph` files are binary (not human-readable text) and must be edited in Lens Studio's Shader Graph editor.
 
 ### Editing material colors directly
 
@@ -759,6 +766,10 @@ The scene still contains leftover example objects from the SpectaclesSyncKit tem
 
 ## Lens Publication — Known Submission Blockers
 
+> **Current release work lives in [`RELEASE.md`](./RELEASE.md)** — the SPECS-portal runbook (SPK build/sign/upload, store listing, legal docs, Lens-side blockers, pre-submit checklist). Status as of 2026-12-23: the lens is renamed **ClaimAR** (item 1 below resolved) and the beta was **submitted for review on 2026-12-23**. The ToS and Privacy Policy (`../docs/terms.md` / `../docs/privacy.md`) were pasted into the portal as text; they're not yet hosted on GitHub Pages. Next action: contact the Spectacles team (RELEASE.md §0.1). **Not in the submitted SPK, so fix these for the next one:** an in-Lens start screen (legal links + "I Agree" + safety copy + version number — items 2 and 3 below), deleting the live SyncKit demo object `ColocatedWorld/EnableOnReady/Examples`, removing the false `GEN_AI_ICON` lens descriptor, and a two-device check of a possible grid-origin mismatch (KNOWN_ISSUES NET-19). Platform facts (verified Dec 2026): Spectacles/Specs users must be **18+**; SPECS Developer Terms §4(b) require the ToS/Privacy Policy to be **conspicuously linked from the Lens** and the privacy policy to incorporate/link the Specs Privacy Policy and accurately describe all data the Lens touches — so **any code change that alters what data is read, shown, shared, or stored must be mirrored in `../docs/privacy.md`** (claim→code map in RELEASE.md §4.4).
+
+The history below is the original rejection analysis (Lens Explorer, pre-rename); items 0 and 1 are resolved, 2–4 are tracked in RELEASE.md §2.
+
 A submission to Snap's Lens Explorer was rejected with the generic "Invalid Lens Submitted / violates our Guidelines" boilerplate. The likely causes, in priority order, against the [Spectacles publishing requirements](https://developers.snap.com/spectacles/get-started/start-building/publishing-lens) and [Lens Submission Guidelines](https://developers.snap.com/lens-studio/publishing/submitting/submission-guidelines):
 
 0. **Location + Connected Lenses — TWO independent causes** — submissions are rejected with a *specific* error: *"This Lens tracks a Snapchatter's location and also uses Connected Lenses or a Remote API. That combination is not allowed, because a Snapchatter's location cannot be shared with other users."* Snap's [Transparent Permission](https://developers.snap.com/spectacles/permission-privacy/transparent-permission) system blocks a sensitive permission (Location) combined with a connectivity type (Connected Lenses) at publication time. The Connected Lenses half (`ConnectedLensModule`, `LocationCloudStorageModule`, `isColocated: true`) is load-bearing for multiplayer and cannot be dropped, so the **location half must stay at exactly zero**.
@@ -769,7 +780,7 @@ A submission to Snap's Lens Explorer was rejected with the generic "Invalid Lens
 
    **Guard rail**: never `require()` `ProcessedLocationModule`/`RawLocationModule`, and never assign a `LocationAsset` to a `LocatedAtComponent` in this project. Audit command — all four of these must return nothing: `require\(` in `Assets/`, and any `ProcessedLocationModule|RawLocationModule|LocationService|DeviceLocationTrackingComponent` in `Assets/` or in the extracted `Packages/*.lspkg` (they are ZIP archives — `unzip` them before grepping; an in-place text grep silently skips them). `LocationCloudStorageModule` itself is **required for colocated mapping** and is not a location-permission trigger per Snap's permission table.
 
-1. **Trademark / IP** — the lens name `PapAR` and the "Paper.io-inspired" framing trade on Paper.io, a trademarked game by Voodoo. IP issues almost always trigger the generic boilerplate rejection rather than specific feedback. **Fix**: rename the lens to something non-derivative (e.g. "Territory AR", "Claim Trails") and scrub references to Paper.io from the lens name, description, release notes, and any in-game text.
+1. **Trademark / IP — RESOLVED (lens renamed ClaimAR, Dec 2026; keep "Paper.io" out of all player-facing text and listings)** — the lens name `PapAR` and the "Paper.io-inspired" framing trade on Paper.io, a trademarked game by Voodoo. IP issues almost always trigger the generic boilerplate rejection rather than specific feedback. **Fix**: rename the lens to something non-derivative (e.g. "Territory AR", "Claim Trails") and scrub references to Paper.io from the lens name, description, release notes, and any in-game text.
 2. **Encouragement of real-world risky behavior** — the core loop has players physically racing across an ~80m × 80m area in AR glasses. Snap explicitly bans content that encourages risky real-life behavior. **Fix**: add an onboarding screen warning players to play in a safe, open area clear of obstacles and traffic, and consider shrinking the play area.
 3. **Missing required submission metadata** — eligibility requires all of: custom icon, 3×4 preview image, concise description, release notes, reviewer test notes, version number displayed at launch, and on-activation visuals communicating the objective. None of these are currently wired into the scene.
 4. **Quality / stability flags for solo reviewers** — the multiplayer-only experience feels empty when tested solo. (Three former stability blockers are resolved: permadeath — players now respawn after a 3-second countdown, so a reviewer who dies early is no longer stuck; the "conversion continues after death" glitch — conversion/interior chains now abort immediately on death via `conversionEpoch`, so a dead player's chains stop writing cells; and the death-cleanup races that rarely left orphan 3D volumes or stale minimap cells after a death — orphan volumes are ruled out by construction now that world cubes are local objects drawn from the cell grid (no networked spawn left to race; this refactor is not yet verified on device), and stale cells are handled by pending-aware sweeps, ghost interceptors, and the join-window death replay.)

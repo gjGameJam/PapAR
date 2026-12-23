@@ -8,7 +8,10 @@
 > detail) and mirror the change into the relevant `CLAUDE.md` section. This file lists only
 > open/documented/missing work — no "resolved" archive, to keep it scannable.
 >
-> **Last updated:** 2026-11-15
+> **Last updated:** 2026-12-22
+>
+> **Release/publishing blockers** (start screen, demo object, GenAI flag, SPK, legal docs) are tracked in
+> [`RELEASE.md`](./RELEASE.md), not here — this file stays focused on code defects.
 > **Line numbers** are approximate and will drift — the file + symbol/function name is the
 > durable anchor.
 
@@ -33,6 +36,7 @@
 
 | ID | Title | Sev | Status |
 |----|-------|-----|--------|
+| NET-19 | Possible grid-origin mismatch: position read in device world space, cubes drawn in colocated space | 🟠 | 📝 Documented (unverified) |
 | NET-2 | clientID `0` (null display name) collides with "unclaimed" | 🟡 | ⬜ Open |
 | NET-5 | Death cloud cleanup best-effort for kills (leave residual closed by store sweep) | 🟡 | ⬜ Open |
 | NET-6 | Redundant simultaneous death-cleanup writes | 🟡 | ⬜ Open |
@@ -57,6 +61,15 @@
 ---
 
 ## Open defects
+
+### NET-19 — Possible grid-origin mismatch between devices (unverified)
+
+- **Severity:** 🟠 Medium (gameplay + affects the safety wording in `../docs/terms.md` §5) · **Status:** 📝 Documented, needs a two-device test
+- **Location:** `LocationTracker.getDeviceTrackerPosition` (reads `playerTracker.getTransform().getWorldPosition()` — device/camera world space) vs `PlayerVisuals.spawnLocal`/`getCubeParent` (cubes positioned with `setLocalPosition` under the `ColocatedWorld` LocatedAt root — shared colocated space). Nothing converts between the two frames.
+- **Impact:** if a device's world origin differs from the colocated root's frame (likely for a player who joins a session from a different spot than the host), that player's computed grid cell — and therefore their stakes, claims, out-of-bounds line and the 80 m boundary — would not line up with the cubes they and others see.
+- **Repro:** host on device A; join on device B starting 5–10 m away; walk B onto a cube A placed and compare B's HUD grid coords (`showHUDText`) to the cube's cell; also check where B gets the out-of-bounds kill vs A's grid edge.
+- **Fix hint:** before `worldCoordsToGridPos`, convert into the colocated root's local space, e.g. `const root = SessionController.getInstance().getLocatedAtComponent().getSceneObject(); const local = root.getTransform().getInvertedWorldTransform().multiplyPoint(worldPos);` — apply the same conversion to the yaw used by the minimap arrow if the root is rotated. Re-check `cubeHeight` (uses raw device y) too. If fixed, the ToS/Privacy wording ("centered on a starting point set when the game starts") stays accurate.
+
 
 ### NET-2 — clientID `0` collides with the "unclaimed" sentinel
 - **Sev:** 🟡 Low · **Location:** `LocationTracker.getDeterministicPlayerId()` returns `0`
