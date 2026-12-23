@@ -22,6 +22,9 @@
   VersionMajor: 0
   VersionMinor: 0
   VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
   ComponentUid: a58bfac3-3f1f-4da9-a8c5-cde18ddc6403
   ExportUid: 00000000-0000-0000-0000-000000000000
   PackagePolicy: CanBeUnpacked
@@ -40,14 +43,14 @@
     []
   DefaultScriptInputs:
     - playerTracker: !<reference.DeviceTracking> 00000000-0000-0000-0000-000000000000
-      Networker: !<MappingBased.AssignableType> 00000000-0000-0000-0000-000000000000
-      PlayerVisuals: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+      Networker: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+      PlayerVisuals: !<MappingBased.AssignableType_2> 00000000-0000-0000-0000-000000000000
       showLogs: false
   ScriptTypes:
     -
       {}
   InputLines:
     - // @input Component.DeviceTracking playerTracker
-    - // @input AssignableType Networker
-    - // @input AssignableType_1 PlayerVisuals
+    - // @input AssignableType_1 Networker
+    - // @input AssignableType_2 PlayerVisuals
     - // @input bool showLogs

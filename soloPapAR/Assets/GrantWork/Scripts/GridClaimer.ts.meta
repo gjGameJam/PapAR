@@ -22,6 +22,9 @@
   VersionMajor: 0
   VersionMinor: 0
   VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
   ComponentUid: 7abc5848-3aa1-4160-8f77-0cdfa6ee75a0
   ExportUid: 00000000-0000-0000-0000-000000000000
   PackagePolicy: CanBeUnpacked
@@ -36,9 +39,9 @@
   Attachments:
     []
   DefaultScriptInputs:
-    - PlayerVisuals: !<MappingBased.AssignableType> 00000000-0000-0000-0000-000000000000
+    - PlayerVisuals: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
   ScriptTypes:
     -
       {}
   InputLines:
-    - // @input AssignableType PlayerVisuals
+    - // @input AssignableType_1 PlayerVisuals

@@ -1,0 +1,50 @@
+- !<AssetImportMetadata/ab4bf356-9bc1-8dba-68a2-74938195bc57>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 0f71212b-a608-4a6d-8846-79aa55992cb4
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 0f71212b-a608-4a6d-8846-79aa55992cb4
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> a6f428b7-9dec-40e4-a083-7bb10a7fd36b
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/a6f428b7-9dec-40e4-a083-7bb10a7fd36b>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 5be21652-ada0-4ccb-b0c4-8301adfe5272
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    alignUnsuccessfulNotification: false
+    mappingUnsuccessfulNotification: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - mappingUnsuccessfulNotification: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+      alignUnsuccessfulNotification: !<MappingBased.AssignableType_2> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input AssignableType_1 mappingUnsuccessfulNotification
+    - // @input AssignableType_2 alignUnsuccessfulNotification

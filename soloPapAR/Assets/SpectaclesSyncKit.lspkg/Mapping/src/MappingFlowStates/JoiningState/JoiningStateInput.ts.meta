@@ -1,0 +1,59 @@
+- !<AssetImportMetadata/f103aa04-d737-518f-54a1-0638f0517a9d>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 768f0286-9238-48d1-8369-56af63c392d4
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 768f0286-9238-48d1-8369-56af63c392d4
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> d2f2f05f-c8bf-4bf7-bc93-bd903a417365
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/d2f2f05f-c8bf-4bf7-bc93-bd903a417365>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 2a3ba058-4b34-4861-a996-1d64d2b20423
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    spinner: false
+    textMappingHintInput: false
+    textMappingHintTimingsInput: false
+    tutorialNotificationInput: false
+    tutorialParametersInput: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - tutorialNotificationInput: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+      textMappingHintInput: !<MappingBased.AssignableType_2> 00000000-0000-0000-0000-000000000000
+      spinner: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      textMappingHintTimingsInput: !<MappingBased.AssignableType_3> 00000000-0000-0000-0000-000000000000
+      tutorialParametersInput: !<MappingBased.AssignableType_4> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input AssignableType_1 tutorialNotificationInput
+    - // @input AssignableType_2 textMappingHintInput
+    - // @input SceneObject spinner
+    - // @input AssignableType_3 textMappingHintTimingsInput
+    - // @input AssignableType_4 tutorialParametersInput

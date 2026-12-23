@@ -1,0 +1,65 @@
+- !<AssetImportMetadata/8f7bdaf2-c26f-fead-13cb-27ce968d905e>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 0d095c56-8b20-46f3-959b-887bf554e4c2
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 0d095c56-8b20-46f3-959b-887bf554e4c2
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 92798f30-39ce-4072-8281-870765db63c9
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/92798f30-39ce-4072-8281-870765db63c9>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 26488e24-e3c8-405e-9bcd-2be8ef6e6cce
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    joiningStateInput: false
+    mappingStateInput: false
+    mappingSuccessfulStateInput: false
+    mappingUnsuccessfulStateInput: false
+    spinner: false
+    teachingJoinedUserStateInput: false
+    waitingForMappingStateInput: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - mappingStateInput: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+      mappingSuccessfulStateInput: !<MappingBased.AssignableType_2> 00000000-0000-0000-0000-000000000000
+      mappingUnsuccessfulStateInput: !<MappingBased.AssignableType_3> 00000000-0000-0000-0000-000000000000
+      joiningStateInput: !<MappingBased.AssignableType_4> 00000000-0000-0000-0000-000000000000
+      teachingJoinedUserStateInput: !<MappingBased.AssignableType_5> 00000000-0000-0000-0000-000000000000
+      waitingForMappingStateInput: !<MappingBased.AssignableType_6> 00000000-0000-0000-0000-000000000000
+      spinner: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input AssignableType_1 mappingStateInput
+    - // @input AssignableType_2 mappingSuccessfulStateInput
+    - // @input AssignableType_3 mappingUnsuccessfulStateInput
+    - // @input AssignableType_4 joiningStateInput
+    - // @input AssignableType_5 teachingJoinedUserStateInput
+    - // @input AssignableType_6 waitingForMappingStateInput
+    - // @input SceneObject spinner

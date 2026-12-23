@@ -1,12 +1,12 @@
 studioVersion:
   major: 5
-  minor: 15
-  patch: 4
-  build: 26022322
+  minor: 25
+  patch: 0
+  build: 26111423
   type: Public
-coreVersion: 330
-clientVersion: 13.60
-updateCheckpoint: 76
+coreVersion: 387
+clientVersion: 14.31
+updateCheckpoint: 111
 sceneId: 0a1ccb1a-fe88-4fbb-9883-e3af3c75fd99
 metaInfo:
   hints:
@@ -16,6 +16,10 @@ metaInfo:
   lensName: ClaimAR
   lensDescriptors:
     - GEN_AI_ICON
+  lensApplicableContext:
+    - live_camera
+    - reply_camera
+    - video_chat
   lensApplicability:
     - Front
     - Back
@@ -24,10 +28,12 @@ metaInfo:
   platformBundlesEnabled: false
   iconHash: 43f7737562f0c532cfcae44fb3fbe68e
   videoPreviewHash: ""
+  localizationsHash: ""
   fromTemplateName: Spectacles
   fromTemplateUrl: Lens Studio 5.7.2.25030805
   activationCamera: Front
   sourceMapEnabled: false
+  shaderCacheInvalidationEnabled: false
   usingMinClientVersions: false
   androidMinClientVersion:
     major: 0
@@ -41,3 +47,8 @@ metaInfo:
     build: 0
   documentId: df2e1f9d-205d-4788-918a-3246603fba9b
   originalDocumentId: df2e1f9d-205d-4788-918a-3246603fba9b
+  packageId: ""
+  packageVersion: ""
+  spkPrivilegeLevel: Generic
+  gluboEnabled: false
+targetPlatform: Spectacles

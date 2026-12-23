@@ -22,6 +22,9 @@
   VersionMajor: 0
   VersionMinor: 0
   VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
   ComponentUid: be4b6da5-310d-4e86-8075-e4ce78a45cb3
   ExportUid: 00000000-0000-0000-0000-000000000000
   PackagePolicy: CanBeUnpacked
@@ -71,7 +74,7 @@
       cellMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
       whiteCell: !<reference.Texture> 00000000-0000-0000-0000-000000000000
       playerArrow: !<reference.ScreenTransform> 00000000-0000-0000-0000-000000000000
-      deviceTracker: !<MappingBased.AssignableType> 00000000-0000-0000-0000-000000000000
+      deviceTracker: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
       p1claimCellObj: !<reference.ObjectPrefab> 00000000-0000-0000-0000-000000000000
       p1stakeCellObj: !<reference.ObjectPrefab> 00000000-0000-0000-0000-000000000000
       p1stakePillarObj: !<reference.ObjectPrefab> 00000000-0000-0000-0000-000000000000
@@ -102,7 +105,7 @@
     - // @input Asset.Material cellMaterial
     - // @input Asset.Texture whiteCell
     - // @input Component.ScreenTransform playerArrow
-    - // @input AssignableType deviceTracker
+    - // @input AssignableType_1 deviceTracker
     - // @input Asset.ObjectPrefab p1claimCellObj
     - // @input Asset.ObjectPrefab p1stakeCellObj
     - // @input Asset.ObjectPrefab p1stakePillarObj

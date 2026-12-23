@@ -1,0 +1,97 @@
+- !<AssetImportMetadata/11dd49be-d377-0f30-59a2-b1bc5b0fd625>
+  ImportedAssetIds:
+    42f1f02ecc578ba6: !<reference> 21a1b90b-65f8-44a4-b189-fb60ee20a810
+    66780cf3a4dcb2b8: !<reference> 529beba7-b705-4fa5-83f5-f56e6e44a016
+    76a07637944ffdf0: !<reference> 63362711-f99c-4ee0-87e3-21ff9a05dfa1
+    Meshes/Cube: !<reference> 149f55ab-895f-4004-afe7-846b47f8ceb2
+    Scene: !<reference> 923bdbe8-f66f-40b3-b804-21d61558f05c
+  ImporterName: FbxImporter
+  PrimaryAsset: !<reference> 923bdbe8-f66f-40b3-b804-21d61558f05c
+  PackageType: LegacyPackage
+  LegacyPackagePolicy: CanBeUnpackedTransparent
+  ExtraData:
+    {}
+  AssetDataMap:
+    Scene: !<own> 4b518da9-b4df-4ace-bd8b-aaaabf78ce9e
+  DependentFiles:
+    []
+  ImporterSettings: !<FbxImporterSettings>
+    UseLegacyImporter: false
+    WithMaterials: true
+    NamingConvention: ByCategorySanitize
+    PersistentIdGenerationAlgorithm: DescriptorBased
+    AnimationCurveOptimization: true
+    CustomAnimationSamplingRate: 30.000000
+    ImportVertexColor: true
+    ImportTangentsAndBinormals: true
+    RegenerateTangentsAndBinormals: false
+    RegenerateNormalsForSkinnedMeshes: true
+    ImportBlendShapeAnimation: true
+    ImportVertexAnimation: true
+    GeneratePivots: true
+    TriangulateNURBS: true
+    UseLegacyFbxLoader: false
+  CompressionSettings: !<ComplexCompressionSettings>
+    Presets:
+      None Compression: !<FileCompressionSettings>
+        {}
+    ExtensionMappings:
+      mesh: None Compression
+    Overrides:
+      {}
+- !<SceneObject/0cf93dcf-ac9f-45c3-792c-f664add1461b>
+  PrefabRemaps:
+    []
+  Name: Cube
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: -90.000000, y: -0.000000, z: 0.000000}
+    Scale: {x: 100.000000, y: 100.000000, z: 100.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 8084f649-1bcb-412b-6679-8eb1053ba509
+- !<ObjectPrefabAssetData/4b518da9-b4df-4ace-bd8b-aaaabf78ce9e>
+  Prototype: !<ObjectOwner/2490271b-c6ed-4fd3-9683-58f782907d2a>
+    PackagePath: ""
+    objects:
+      - !<own> be6527dd-dc75-4171-79f8-a7e06fe3fa50
+- !<RenderMeshVisual/8084f649-1bcb-412b-6679-8eb1053ba509>
+  PrefabRemaps:
+    []
+  Name: component_0
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    []
+  Mesh: !<reference> 149f55ab-895f-4004-afe7-846b47f8ceb2
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    Y: 0.000000
+    X: 0.000000
+- !<SceneObject/be6527dd-dc75-4171-79f8-a7e06fe3fa50>
+  PrefabRemaps:
+    []
+  Name: WindowOccluderBox
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 0cf93dcf-ac9f-45c3-792c-f664add1461b
+  Components:
+    []

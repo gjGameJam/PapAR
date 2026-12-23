@@ -1,0 +1,131 @@
+- !<AssetImportMetadata/f71299ea-4847-5f64-213e-7e8c2a65952b>
+  ImportedAssetIds:
+    .hidden/lambert36: !<reference> 6226388d-8e3e-4582-bc00-df44d80f5b7c
+    .hidden/white: !<reference> 70331a50-3707-4571-a4ab-cf0264310a09
+    109a8268968f9ae3: !<reference> 563c532f-7e3e-42a5-b148-5d9ab36b05b7
+    2028ca51e4a54211: !<reference> 94d16f23-ea19-4af6-bbf9-13fe0f880a54
+    7a0dd5cd69df73fa: !<reference> acf96742-f636-477b-8bfb-e84c7552eb12
+    BaseLayer: !<reference> 83e803e8-f589-4b21-aed4-fd9b6bceb042
+    Materials/lambert36: !<reference> 28885a1c-0e50-4516-b321-627d27d57f4e
+    Materials/lambert36|lambert36|GraphPassInfo: !<reference> f7c852c6-0d85-4016-a091-d29519fa6dca
+    Meshes/room_all: !<reference> 7687f1d3-ca30-4880-b88e-c44ff04a3c68
+    Scene: !<reference> e749b96f-c63a-4c36-a62e-b2f486a71e90
+    b6e4281f8a5236c8: !<reference> 3599dce3-d307-4d0c-8231-54d3a8d8cbc4
+  ImporterName: FbxImporter
+  PrimaryAsset: !<reference> e749b96f-c63a-4c36-a62e-b2f486a71e90
+  PackageType: LegacyPackage
+  LegacyPackagePolicy: CanBeUnpackedTransparent
+  ExtraData:
+    {}
+  AssetDataMap:
+    Scene: !<own> 2f3fe269-5d04-483a-b191-c55a17fb037d
+  DependentFiles:
+    []
+  ImporterSettings: !<FbxImporterSettings>
+    UseLegacyImporter: false
+    WithMaterials: true
+    NamingConvention: ByCategorySanitize
+    PersistentIdGenerationAlgorithm: DescriptorBased
+    AnimationCurveOptimization: true
+    CustomAnimationSamplingRate: 30.000000
+    ImportVertexColor: true
+    ImportTangentsAndBinormals: true
+    RegenerateTangentsAndBinormals: false
+    RegenerateNormalsForSkinnedMeshes: true
+    ImportBlendShapeAnimation: true
+    ImportVertexAnimation: true
+    GeneratePivots: true
+    TriangulateNURBS: true
+    UseLegacyFbxLoader: false
+  CompressionSettings: !<ComplexCompressionSettings>
+    Presets:
+      None Compression: !<DracoCompressionSettings>
+        CompressionLevel: 10
+        PositionBits: 11
+        TexcoordBits: 10
+        NormalBits: 8
+        ColorBits: 8
+      Performance Compression: !<PerformanceCompressionSettings>
+        Level: Medium
+        Mipmap: false
+    ExtensionMappings:
+      mesh: None Compression
+      jpg: Performance Compression
+    Overrides:
+      {}
+- !<ObjectPrefabAssetData/2f3fe269-5d04-483a-b191-c55a17fb037d>
+  Prototype: !<ObjectOwner/8772a7b7-a329-4c90-8bad-06d8b5dd5f07>
+    PackagePath: ""
+    objects:
+      - !<own> acf96742-f636-477b-7404-17b38aad14ed
+- !<SceneObject/3599dce3-d307-4d0c-7dce-ab2c5727343b>
+  PrefabRemaps:
+    []
+  Name: room_all
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 563c532f-7e3e-42a5-4eb7-a2654c94fa48
+- !<RenderMeshVisual/563c532f-7e3e-42a5-4eb7-a2654c94fa48>
+  PrefabRemaps:
+    []
+  Name: component_0
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 28885a1c-0e50-4516-b321-627d27d57f4e
+  Mesh: !<reference> 7687f1d3-ca30-4880-b88e-c44ff04a3c68
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<AnimationPlayer/94d16f23-ea19-4af6-4406-ec01f077f5ab>
+  PrefabRemaps:
+    []
+  Name: component_1
+  Enabled: true
+  Autoplay: true
+  ClipRangeType: Frames
+  AnimationClips:
+    - !<AnimationClip>
+      AnimationAsset: !<reference> 83e803e8-f589-4b21-aed4-fd9b6bceb042
+      Name: BaseLayer
+      Weight: 1.000000
+      PlaybackSpeed: 1.000000
+      Begin: 0.000000
+      End: 0.000000
+      Offset: 0.000000
+      Reversed: false
+      Disabled: false
+      BlendMode: Default
+      ScaleMode: Multiply
+      PlaybackMode: Loop
+- !<SceneObject/acf96742-f636-477b-7404-17b38aad14ed>
+  PrefabRemaps:
+    []
+  Name: TutorialRoom
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 3599dce3-d307-4d0c-7dce-ab2c5727343b
+  Components:
+    - !<own> 94d16f23-ea19-4af6-4406-ec01f077f5ab

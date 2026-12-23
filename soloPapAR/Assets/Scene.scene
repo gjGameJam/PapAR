@@ -10,16 +10,17 @@
     - !<own> 85638a20-5bee-441b-871f-32c0f394a9d4
   layers: !<Layers/267ee9a7-aff2-4f9d-9a49-f71214747d03>
     userLayers:
-      - |
-        id: 1
+      - id: 1
         name: Layer 1
         color: 0
-
-    HasOrtho: true
   RenderOutput: !<reference> 923415f5-4245-4675-ade1-6d69d6d23e71
   RenderPreviewOutput: !<reference> 923415f5-4245-4675-ade1-6d69d6d23e71
   RenderOverlayOutput: !<reference> 00000000-0000-0000-0000-000000000000
   PhysicsRootWorldSettings: !<reference> 00000000-0000-0000-0000-000000000000
+  HiddenInCaptureLayers: 0
+  HiddenInDisplayLayers: 0
+  PrefabPreviewEnvironmentInitialized: false
+  PrefabPreviewEnvironment: !<reference> 00000000-0000-0000-0000-000000000000
 - !<SceneObject/00000000-0000-0065-0000-000000000064>
   PrefabRemaps:
     []
@@ -103,10 +104,9 @@
     []
   Name: Light Source
   Enabled: true
-  renderLayer: 1835007
+  renderLayer: 1310719
   LightType: Directional
   Intensity: 1.000000
-  CastShadows: false
   ShadowDensity: 0.440000
   ShadowBlurRadius: 4.000000
   ShadowTextureSize: 512
@@ -123,14 +123,15 @@
   EnvMapRotation: 0.000000
   DiffuseEnvTexture: !<reference> 00000000-0000-0000-0000-000000000000
   SpecularEnvTexture: !<reference> 00000000-0000-0000-0000-000000000000
+  SpecularCubemapTexture: !<reference> 00000000-0000-0000-0000-000000000000
   Color: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowColor: {x: 0.000000, y: 0.000000, z: 0.000000, w: 1.000000}
   DynamicEnvInputTexture: !<reference> 00000000-0000-0000-0000-000000000000
   InnerConeAngle: 0.000000
   OuterConeAngle: 45.000000
-  DecayType: None
-  DecayLimit: false
-  DecayRange: 40.000000
+  FalloffType: None
+  FalloffRange: .inf
+  ShadowType: None
 - !<SceneObject/00056e79-b066-62ca-0000-000000001406>
   PrefabRemaps:
     []
@@ -151,10 +152,9 @@
     []
   Name: Light Source
   Enabled: true
-  renderLayer: 1835007
+  renderLayer: 1310719
   LightType: Ambient
   Intensity: 1.000000
-  CastShadows: false
   ShadowDensity: 1.000000
   ShadowBlurRadius: 0.000000
   ShadowTextureSize: 512
@@ -171,14 +171,15 @@
   EnvMapRotation: 0.000000
   DiffuseEnvTexture: !<reference> 2013a19b-93c1-4f21-b7ea-876a33550c7b
   SpecularEnvTexture: !<reference> d795fd46-e16b-4cb9-8dfb-4ef227298f7a
+  SpecularCubemapTexture: !<reference> 00000000-0000-0000-0000-000000000000
   Color: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowColor: {x: 0.000000, y: 0.000000, z: 0.000000, w: 1.000000}
   DynamicEnvInputTexture: !<reference> 00000000-0000-0000-0000-000000000000
   InnerConeAngle: 0.000000
   OuterConeAngle: 45.000000
-  DecayType: None
-  DecayLimit: false
-  DecayRange: 40.000000
+  FalloffType: None
+  FalloffRange: .inf
+  ShadowType: None
 - !<Skin/00a81aad-864e-4610-a757-6832e6475229>
   PrefabRemaps:
     []
@@ -360,8 +361,8 @@
   ScriptInputs:
     "":
       playerTracker: !<reference.DeviceTracking> e5553c8a-0b7e-4ef4-92d9-3e1318fb82c1
-      Networker: !<MappingBased.AssignableType> 4c5dfdbe-adcb-41f1-859f-12facad6a924
-      PlayerVisuals: !<MappingBased.AssignableType_1> 4777e408-6610-41a7-b07c-ac300141d63c
+      Networker: !<MappingBased.AssignableType_1> 4c5dfdbe-adcb-41f1-859f-12facad6a924
+      PlayerVisuals: !<MappingBased.AssignableType_2> 4777e408-6610-41a7-b07c-ac300141d63c
       showLogs: false
   ScriptTypes:
     "":
@@ -398,6 +399,7 @@
   PositionTension: 30.000000
   RotationTension: 30.000000
   ForceCompound: false
+  ExcludeFromParentCompounding: false
   Intangible: false
   ShowCollider: false
 - !<SceneObject/023bc993-e528-4a8e-9b62-a86e56bd1c28>
@@ -512,17 +514,21 @@
   ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowDensity: 1.000000
   Text: Consistent lighting makes details visible.
+  CustomMaterial: !<reference> 00000000-0000-0000-0000-000000000000
   Editable: false
   ShowEditingPreview: true
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableRichText: false
   SizeToFit: false
-  FontSize: 37
-  Font: !<reference> 9ffb5645-0a59-4e86-ad3e-22bacfb24ebe
+  FontSize: 37.000000
+  FontSource: !<reference> 9ffb5645-0a59-4e86-ad3e-22bacfb24ebe
+  PreferredStyle: Regular
   LayoutRect:
     left: -9.100000
     bottom: -2.250000
     right: 10.500000
     top: 2.250000
+  DebugRenderLayoutRect: false
   OverflowVertical: Overflow
   OverflowHorizontal: Wrap
   Fill: !<TextFill>
@@ -533,7 +539,7 @@
     TileCount: 5.000000
     TileZone: Rect
     TextureStretch: FitWidth
-  BlendMode: PremultipliedAlpha
+  BlendMode: PremultipliedAlphaAuto
   Outline: !<OutlineSettings>
     Enabled: false
     Fill: !<TextFill>
@@ -608,17 +614,21 @@
   ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowDensity: 1.000000
   Text: Walk around and look around to scan your area
+  CustomMaterial: !<reference> 00000000-0000-0000-0000-000000000000
   Editable: false
   ShowEditingPreview: true
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableRichText: false
   SizeToFit: false
-  FontSize: 61
-  Font: !<reference> 709203b6-8b83-40d7-8dda-e5adc4fd2875
+  FontSize: 61.000000
+  FontSource: !<reference> 709203b6-8b83-40d7-8dda-e5adc4fd2875
+  PreferredStyle: Regular
   LayoutRect:
     left: -10.300000
     bottom: -2.250000
     right: 10.300000
     top: 2.250000
+  DebugRenderLayoutRect: false
   OverflowVertical: Overflow
   OverflowHorizontal: Wrap
   Fill: !<TextFill>
@@ -629,7 +639,7 @@
     TileCount: 5.000000
     TileZone: Rect
     TextureStretch: FitWidth
-  BlendMode: PremultipliedAlpha
+  BlendMode: PremultipliedAlphaAuto
   Outline: !<OutlineSettings>
     Enabled: false
     Fill: !<TextFill>
@@ -699,6 +709,7 @@
     hasSegmentScaleCompensation: false
   RawMode: true
   ForceBasic: true
+  EnableDebugRender: false
   Anchor:
     left: 0.271519
     bottom: 0.146071
@@ -1041,6 +1052,7 @@
     hasSegmentScaleCompensation: false
   RawMode: true
   ForceBasic: true
+  EnableDebugRender: false
   Anchor:
     left: 0.604477
     bottom: 0.266935
@@ -1079,17 +1091,21 @@
   ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowDensity: 1.000000
   Text: "• "
+  CustomMaterial: !<reference> 00000000-0000-0000-0000-000000000000
   Editable: false
   ShowEditingPreview: true
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableRichText: false
   SizeToFit: false
-  FontSize: 38
-  Font: !<reference> 9ffb5645-0a59-4e86-ad3e-22bacfb24ebe
+  FontSize: 38.000000
+  FontSource: !<reference> 9ffb5645-0a59-4e86-ad3e-22bacfb24ebe
+  PreferredStyle: Regular
   LayoutRect:
     left: -10.200000
     bottom: -2.250000
     right: 7.500000
     top: 2.250000
+  DebugRenderLayoutRect: false
   OverflowVertical: Overflow
   OverflowHorizontal: Overflow
   Fill: !<TextFill>
@@ -1100,7 +1116,7 @@
     TileCount: 5.000000
     TileZone: Rect
     TextureStretch: FitWidth
-  BlendMode: PremultipliedAlpha
+  BlendMode: PremultipliedAlphaAuto
   Outline: !<OutlineSettings>
     Enabled: false
     Fill: !<TextFill>
@@ -1160,17 +1176,21 @@
   ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowDensity: 1.000000
   Text: Align your spaces
+  CustomMaterial: !<reference> 00000000-0000-0000-0000-000000000000
   Editable: false
   ShowEditingPreview: true
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableRichText: false
   SizeToFit: false
-  FontSize: 38
-  Font: !<reference> bffbb763-00a8-4695-9422-8bb02f3fdb83
+  FontSize: 38.000000
+  FontSource: !<reference> bffbb763-00a8-4695-9422-8bb02f3fdb83
+  PreferredStyle: Regular
   LayoutRect:
     left: -9.100000
     bottom: -2.250000
     right: 10.500000
     top: 2.250000
+  DebugRenderLayoutRect: false
   OverflowVertical: Overflow
   OverflowHorizontal: Wrap
   Fill: !<TextFill>
@@ -1181,7 +1201,7 @@
     TileCount: 5.000000
     TileZone: Rect
     TextureStretch: FitWidth
-  BlendMode: PremultipliedAlpha
+  BlendMode: PremultipliedAlphaAuto
   Outline: !<OutlineSettings>
     Enabled: false
     Fill: !<TextFill>
@@ -1297,6 +1317,7 @@
     hasSegmentScaleCompensation: false
   RawMode: true
   ForceBasic: true
+  EnableDebugRender: false
   Anchor:
     left: 0.438507
     bottom: 0.267728
@@ -1461,17 +1482,21 @@
   ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowDensity: 1.000000
   Text: Couldn’t successfully align your spaces
+  CustomMaterial: !<reference> 00000000-0000-0000-0000-000000000000
   Editable: false
   ShowEditingPreview: true
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableRichText: false
   SizeToFit: false
-  FontSize: 135
-  Font: !<reference> bffbb763-00a8-4695-9422-8bb02f3fdb83
+  FontSize: 135.000000
+  FontSource: !<reference> bffbb763-00a8-4695-9422-8bb02f3fdb83
+  PreferredStyle: Regular
   LayoutRect:
     left: -20.000000
     bottom: -2.250000
     right: 20.000000
     top: 2.250000
+  DebugRenderLayoutRect: false
   OverflowVertical: Overflow
   OverflowHorizontal: Wrap
   Fill: !<TextFill>
@@ -1482,7 +1507,7 @@
     TileCount: 5.000000
     TileZone: Rect
     TextureStretch: FitWidth
-  BlendMode: PremultipliedAlpha
+  BlendMode: PremultipliedAlphaAuto
   Outline: !<OutlineSettings>
     Enabled: false
     Fill: !<TextFill>
@@ -1542,17 +1567,21 @@
   ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowDensity: 1.000000
   Text: Text
+  CustomMaterial: !<reference> 00000000-0000-0000-0000-000000000000
   Editable: false
   ShowEditingPreview: true
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableRichText: false
   SizeToFit: false
-  FontSize: 48
-  Font: !<reference> 00000000-0000-0000-0000-000000000000
+  FontSize: 48.000000
+  FontSource: !<reference> 00000000-0000-0000-0000-000000000000
+  PreferredStyle: Regular
   LayoutRect:
     left: -7.500000
     bottom: -2.250000
     right: 7.500000
     top: 2.250000
+  DebugRenderLayoutRect: false
   OverflowVertical: Overflow
   OverflowHorizontal: Overflow
   Fill: !<TextFill>
@@ -1563,7 +1592,7 @@
     TileCount: 5.000000
     TileZone: Rect
     TextureStretch: FitWidth
-  BlendMode: PremultipliedAlpha
+  BlendMode: PremultipliedAlphaAuto
   Outline: !<OutlineSettings>
     Enabled: false
     Fill: !<TextFill>
@@ -1772,6 +1801,7 @@
     hasSegmentScaleCompensation: false
   RawMode: true
   ForceBasic: true
+  EnableDebugRender: false
   Anchor:
     left: 0.438658
     bottom: 0.386995
@@ -1821,6 +1851,7 @@
     hasSegmentScaleCompensation: false
   RawMode: true
   ForceBasic: true
+  EnableDebugRender: false
   Anchor:
     left: 0.103383
     bottom: 0.506023
@@ -1858,9 +1889,9 @@
     {}
   ScriptInputs:
     "":
-      tutorialNotificationInput: !<MappingBased.AssignableType> e2fdc818-db4a-438b-8881-f680a34eea8b
-      objectLocatorInput: !<MappingBased.AssignableType_1> 9450de98-23f2-430e-b654-4e046a79993f
-      tutorialParametersInput: !<MappingBased.AssignableType_2> acb38fae-9ef7-40a4-9d98-2f2ad2c7dd8c
+      tutorialNotificationInput: !<MappingBased.AssignableType_1> e2fdc818-db4a-438b-8881-f680a34eea8b
+      objectLocatorInput: !<MappingBased.AssignableType_2> 9450de98-23f2-430e-b654-4e046a79993f
+      tutorialParametersInput: !<MappingBased.AssignableType_3> acb38fae-9ef7-40a4-9d98-2f2ad2c7dd8c
   ScriptTypes:
     "":
       {}
@@ -2002,6 +2033,7 @@
     hasSegmentScaleCompensation: false
   RawMode: true
   ForceBasic: true
+  EnableDebugRender: false
   Anchor:
     left: -1.000000
     bottom: -1.250000
@@ -2123,17 +2155,21 @@
   ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowDensity: 1.000000
   Text: Couldn’t successfully scan your surroundings
+  CustomMaterial: !<reference> 00000000-0000-0000-0000-000000000000
   Editable: false
   ShowEditingPreview: true
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableRichText: false
   SizeToFit: false
-  FontSize: 135
-  Font: !<reference> bffbb763-00a8-4695-9422-8bb02f3fdb83
+  FontSize: 135.000000
+  FontSource: !<reference> bffbb763-00a8-4695-9422-8bb02f3fdb83
+  PreferredStyle: Regular
   LayoutRect:
     left: -20.000000
     bottom: -2.250000
     right: 20.000000
     top: 2.250000
+  DebugRenderLayoutRect: false
   OverflowVertical: Overflow
   OverflowHorizontal: Wrap
   Fill: !<TextFill>
@@ -2144,7 +2180,7 @@
     TileCount: 5.000000
     TileZone: Rect
     TextureStretch: FitWidth
-  BlendMode: PremultipliedAlpha
+  BlendMode: PremultipliedAlphaAuto
   Outline: !<OutlineSettings>
     Enabled: false
     Fill: !<TextFill>
@@ -2548,17 +2584,21 @@
   ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowDensity: 1.000000
   Text: Lateral movements improve quality and help avoid missing details.
+  CustomMaterial: !<reference> 00000000-0000-0000-0000-000000000000
   Editable: false
   ShowEditingPreview: true
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableRichText: false
   SizeToFit: false
-  FontSize: 37
-  Font: !<reference> 9ffb5645-0a59-4e86-ad3e-22bacfb24ebe
+  FontSize: 37.000000
+  FontSource: !<reference> 9ffb5645-0a59-4e86-ad3e-22bacfb24ebe
+  PreferredStyle: Regular
   LayoutRect:
     left: -9.100000
     bottom: -2.250000
     right: 10.500000
     top: 2.250000
+  DebugRenderLayoutRect: false
   OverflowVertical: Overflow
   OverflowHorizontal: Wrap
   Fill: !<TextFill>
@@ -2569,7 +2609,7 @@
     TileCount: 5.000000
     TileZone: Rect
     TextureStretch: FitWidth
-  BlendMode: PremultipliedAlpha
+  BlendMode: PremultipliedAlphaAuto
   Outline: !<OutlineSettings>
     Enabled: false
     Fill: !<TextFill>
@@ -2684,6 +2724,7 @@
     hasSegmentScaleCompensation: false
   RawMode: true
   ForceBasic: true
+  EnableDebugRender: false
   Anchor:
     left: 0.438066
     bottom: 0.505801
@@ -2778,17 +2819,21 @@
   ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowDensity: 1.000000
   Text: Claim
+  CustomMaterial: !<reference> 00000000-0000-0000-0000-000000000000
   Editable: false
   ShowEditingPreview: true
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableRichText: false
   SizeToFit: false
-  FontSize: 48
-  Font: !<reference> 00000000-0000-0000-0000-000000000000
+  FontSize: 48.000000
+  FontSource: !<reference> 00000000-0000-0000-0000-000000000000
+  PreferredStyle: Regular
   LayoutRect:
     left: -7.500000
     bottom: -2.250000
     right: 7.500000
     top: 2.250000
+  DebugRenderLayoutRect: false
   OverflowVertical: Overflow
   OverflowHorizontal: Overflow
   Fill: !<TextFill>
@@ -2799,7 +2844,7 @@
     TileCount: 5.000000
     TileZone: Rect
     TextureStretch: FitWidth
-  BlendMode: PremultipliedAlpha
+  BlendMode: PremultipliedAlphaAuto
   Outline: !<OutlineSettings>
     Enabled: false
     Fill: !<TextFill>
@@ -2890,17 +2935,21 @@
   ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowDensity: 1.000000
   Text: Text
+  CustomMaterial: !<reference> 00000000-0000-0000-0000-000000000000
   Editable: false
   ShowEditingPreview: true
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableRichText: false
   SizeToFit: false
-  FontSize: 48
-  Font: !<reference> 00000000-0000-0000-0000-000000000000
+  FontSize: 48.000000
+  FontSource: !<reference> 00000000-0000-0000-0000-000000000000
+  PreferredStyle: Regular
   LayoutRect:
     left: -7.500000
     bottom: -2.250000
     right: 7.500000
     top: 2.250000
+  DebugRenderLayoutRect: false
   OverflowVertical: Overflow
   OverflowHorizontal: Overflow
   Fill: !<TextFill>
@@ -2911,7 +2960,7 @@
     TileCount: 5.000000
     TileZone: Rect
     TextureStretch: FitWidth
-  BlendMode: PremultipliedAlpha
+  BlendMode: PremultipliedAlphaAuto
   Outline: !<OutlineSettings>
     Enabled: false
     Fill: !<TextFill>
@@ -3270,6 +3319,7 @@
     hasSegmentScaleCompensation: false
   RawMode: true
   ForceBasic: true
+  EnableDebugRender: false
   Anchor:
     left: 0.103601
     bottom: 0.145379
@@ -3360,17 +3410,21 @@
   ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowDensity: 1.000000
   Text: Improve the quality of your map by moving laterally and viewing the same objects from different angles.
+  CustomMaterial: !<reference> 00000000-0000-0000-0000-000000000000
   Editable: false
   ShowEditingPreview: true
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableRichText: false
   SizeToFit: false
-  FontSize: 43
-  Font: !<reference> bbe0f391-34c5-48fe-95d4-d74d5c0f1318
+  FontSize: 43.000000
+  FontSource: !<reference> bbe0f391-34c5-48fe-95d4-d74d5c0f1318
+  PreferredStyle: Regular
   LayoutRect:
     left: -12.000000
     bottom: -2.250000
     right: 12.000000
     top: 2.250000
+  DebugRenderLayoutRect: false
   OverflowVertical: Overflow
   OverflowHorizontal: Wrap
   Fill: !<TextFill>
@@ -3381,7 +3435,7 @@
     TileCount: 5.000000
     TileZone: Rect
     TextureStretch: FitWidth
-  BlendMode: PremultipliedAlpha
+  BlendMode: PremultipliedAlphaAuto
   Outline: !<OutlineSettings>
     Enabled: false
     Fill: !<TextFill>
@@ -3474,17 +3528,21 @@
   ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowDensity: 1.000000
   Text: Match P1’s starting position as close as possible to align your spaces
+  CustomMaterial: !<reference> 00000000-0000-0000-0000-000000000000
   Editable: false
   ShowEditingPreview: true
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableRichText: false
   SizeToFit: false
-  FontSize: 38
-  Font: !<reference> 9ffb5645-0a59-4e86-ad3e-22bacfb24ebe
+  FontSize: 38.000000
+  FontSource: !<reference> 9ffb5645-0a59-4e86-ad3e-22bacfb24ebe
+  PreferredStyle: Regular
   LayoutRect:
     left: -9.100000
     bottom: -2.250000
     right: 10.500000
     top: 2.250000
+  DebugRenderLayoutRect: false
   OverflowVertical: Overflow
   OverflowHorizontal: Wrap
   Fill: !<TextFill>
@@ -3495,7 +3553,7 @@
     TileCount: 5.000000
     TileZone: Rect
     TextureStretch: FitWidth
-  BlendMode: PremultipliedAlpha
+  BlendMode: PremultipliedAlphaAuto
   Outline: !<OutlineSettings>
     Enabled: false
     Fill: !<TextFill>
@@ -3762,6 +3820,7 @@
     hasSegmentScaleCompensation: false
   RawMode: true
   ForceBasic: true
+  EnableDebugRender: false
   Anchor:
     left: 0.270278
     bottom: 0.506907
@@ -3875,12 +3934,12 @@
     {}
   ScriptInputs:
     "":
-      mappingStateInput: !<MappingBased.AssignableType> 4bbb6e00-0e8d-4fa3-8cb2-3eb276cd11c3
-      mappingSuccessfulStateInput: !<MappingBased.AssignableType_1> 0ad31036-6ce3-45ee-b413-ea17b6ccd056
-      mappingUnsuccessfulStateInput: !<MappingBased.AssignableType_2> 79abb565-6ddc-46bc-8493-ce004436466f
-      joiningStateInput: !<MappingBased.AssignableType_3> c9c81b89-2ce1-4abd-8513-4aca4ce445c5
-      teachingJoinedUserStateInput: !<MappingBased.AssignableType_4> 188d8215-31f7-4799-805e-f387defc297f
-      waitingForMappingStateInput: !<MappingBased.AssignableType_5> c3527dd5-9fdd-48f1-baa4-9479277867bc
+      mappingStateInput: !<MappingBased.AssignableType_1> 4bbb6e00-0e8d-4fa3-8cb2-3eb276cd11c3
+      mappingSuccessfulStateInput: !<MappingBased.AssignableType_2> 0ad31036-6ce3-45ee-b413-ea17b6ccd056
+      mappingUnsuccessfulStateInput: !<MappingBased.AssignableType_3> 79abb565-6ddc-46bc-8493-ce004436466f
+      joiningStateInput: !<MappingBased.AssignableType_4> c9c81b89-2ce1-4abd-8513-4aca4ce445c5
+      teachingJoinedUserStateInput: !<MappingBased.AssignableType_5> 188d8215-31f7-4799-805e-f387defc297f
+      waitingForMappingStateInput: !<MappingBased.AssignableType_6> c3527dd5-9fdd-48f1-baa4-9479277867bc
       spinner: !<reference.SceneObject> 55f0dd2d-1594-4805-b22c-f57cf711b09f
   ScriptTypes:
     "":
@@ -4308,8 +4367,8 @@
         - !<reference> b563ec5a-2694-4b4b-9f15-8f5afb589872
         - !<reference> 978ef1aa-15d8-4304-af37-870f1fa616d7
         - !<reference> 06030445-0d5d-4741-9485-e3fbba6970fe
-      keepLookingButton: !<MappingBased.AssignableType> 99b6a8dd-9d25-46ad-a87f-81b494ae94ce
-      keepLookingInteractable: !<MappingBased.AssignableType_1> 1e12ee65-58e3-4531-b7e8-6a69f9ce02d9
+      keepLookingButton: !<MappingBased.AssignableType_1> 99b6a8dd-9d25-46ad-a87f-81b494ae94ce
+      keepLookingInteractable: !<MappingBased.AssignableType_2> 1e12ee65-58e3-4531-b7e8-6a69f9ce02d9
       keepLookingButtonMesh: !<reference.RenderMeshVisual> ccd765dc-df54-4326-9e57-eccb8b0d58a4
   ScriptTypes:
     "":
@@ -4352,6 +4411,7 @@
     hasSegmentScaleCompensation: false
   RawMode: true
   ForceBasic: true
+  EnableDebugRender: false
   Anchor:
     left: 0.773037
     bottom: 0.625411
@@ -4425,6 +4485,7 @@
     hasSegmentScaleCompensation: false
   RawMode: true
   ForceBasic: true
+  EnableDebugRender: false
   Anchor:
     left: -1.000000
     bottom: -0.992781
@@ -4549,6 +4610,7 @@
     hasSegmentScaleCompensation: false
   RawMode: true
   ForceBasic: true
+  EnableDebugRender: false
   Anchor:
     left: -1.000000
     bottom: -1.000000
@@ -4655,11 +4717,14 @@
   Enabled: true
   UnitType: Points
   SortingType: Hierarchy
-  WorldSpaceRect:
+  OffsetUnit: World
+  LayoutRect:
     left: -15.000000
     bottom: -20.000000
     right: 15.000000
     top: 20.000000
+  DebugRenderLayoutRect: false
+  BasisResolution: {x: 1080.000000, y: 1920.000000}
 - !<ScriptComponent/3f7c6e00-6bf1-4f23-b09a-4b00ddc9efcd>
   PrefabRemaps:
     []
@@ -4884,17 +4949,21 @@
   ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowDensity: 1.000000
   Text: Text
+  CustomMaterial: !<reference> 00000000-0000-0000-0000-000000000000
   Editable: false
   ShowEditingPreview: true
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableRichText: false
   SizeToFit: false
-  FontSize: 32
-  Font: !<reference> 00000000-0000-0000-0000-000000000000
+  FontSize: 32.000000
+  FontSource: !<reference> 00000000-0000-0000-0000-000000000000
+  PreferredStyle: Regular
   LayoutRect:
     left: -7.500000
     bottom: -2.250000
     right: 7.500000
     top: 2.250000
+  DebugRenderLayoutRect: false
   OverflowVertical: Overflow
   OverflowHorizontal: Overflow
   Fill: !<TextFill>
@@ -4905,7 +4974,7 @@
     TileCount: 5.000000
     TileZone: Rect
     TextureStretch: FitWidth
-  BlendMode: PremultipliedAlpha
+  BlendMode: PremultipliedAlphaAuto
   Outline: !<OutlineSettings>
     Enabled: false
     Fill: !<TextFill>
@@ -5170,7 +5239,7 @@
       cellMaterial: !<reference.Material> dad3d640-66f7-49b4-8346-7fc3c97bc69d
       whiteCell: !<reference.Texture> 669abc47-c20c-41cf-bb3f-1df0a45176aa
       playerArrow: !<reference.ScreenTransform> 700d951c-1d98-48a6-a3b6-8afea21aef15
-      deviceTracker: !<MappingBased.AssignableType> 00fa52bf-1de7-4d5d-b96f-c422794a6101
+      deviceTracker: !<MappingBased.AssignableType_1> 00fa52bf-1de7-4d5d-b96f-c422794a6101
       p1claimCellObj: !<reference.ObjectPrefab> 99267dff-1b24-4308-a022-dc67892f14e8
       p1stakeCellObj: !<reference.ObjectPrefab> 2197170f-c771-43f9-8d6c-371cea55b242
       p1stakePillarObj: !<reference.ObjectPrefab> ae58c9e6-315a-42d4-af48-0b87b7af1688
@@ -5228,17 +5297,21 @@
   ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowDensity: 1.000000
   Text: Move steadily.
+  CustomMaterial: !<reference> 00000000-0000-0000-0000-000000000000
   Editable: false
   ShowEditingPreview: true
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableRichText: false
   SizeToFit: false
-  FontSize: 37
-  Font: !<reference> bffbb763-00a8-4695-9422-8bb02f3fdb83
+  FontSize: 37.000000
+  FontSource: !<reference> bffbb763-00a8-4695-9422-8bb02f3fdb83
+  PreferredStyle: Regular
   LayoutRect:
     left: -9.100000
     bottom: -2.250000
     right: 10.500000
     top: 2.250000
+  DebugRenderLayoutRect: false
   OverflowVertical: Overflow
   OverflowHorizontal: Wrap
   Fill: !<TextFill>
@@ -5249,7 +5322,7 @@
     TileCount: 5.000000
     TileZone: Rect
     TextureStretch: FitWidth
-  BlendMode: PremultipliedAlpha
+  BlendMode: PremultipliedAlphaAuto
   Outline: !<OutlineSettings>
     Enabled: false
     Fill: !<TextFill>
@@ -5309,17 +5382,21 @@
   ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowDensity: 1.000000
   Text: Text
+  CustomMaterial: !<reference> 00000000-0000-0000-0000-000000000000
   Editable: false
   ShowEditingPreview: true
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableRichText: false
   SizeToFit: false
-  FontSize: 32
-  Font: !<reference> 00000000-0000-0000-0000-000000000000
+  FontSize: 32.000000
+  FontSource: !<reference> 00000000-0000-0000-0000-000000000000
+  PreferredStyle: Regular
   LayoutRect:
     left: -7.500000
     bottom: -2.250000
     right: 7.500000
     top: 2.250000
+  DebugRenderLayoutRect: false
   OverflowVertical: Overflow
   OverflowHorizontal: Overflow
   Fill: !<TextFill>
@@ -5330,7 +5407,7 @@
     TileCount: 5.000000
     TileZone: Rect
     TextureStretch: FitWidth
-  BlendMode: PremultipliedAlpha
+  BlendMode: PremultipliedAlphaAuto
   Outline: !<OutlineSettings>
     Enabled: false
     Fill: !<TextFill>
@@ -5426,17 +5503,21 @@
   ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowDensity: 1.000000
   Text: "Ensure environment details haven't changed"
+  CustomMaterial: !<reference> 00000000-0000-0000-0000-000000000000
   Editable: false
   ShowEditingPreview: true
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableRichText: false
   SizeToFit: false
-  FontSize: 37
-  Font: !<reference> bffbb763-00a8-4695-9422-8bb02f3fdb83
+  FontSize: 37.000000
+  FontSource: !<reference> bffbb763-00a8-4695-9422-8bb02f3fdb83
+  PreferredStyle: Regular
   LayoutRect:
     left: -9.100000
     bottom: -2.250000
     right: 10.500000
     top: 2.250000
+  DebugRenderLayoutRect: false
   OverflowVertical: Overflow
   OverflowHorizontal: Wrap
   Fill: !<TextFill>
@@ -5447,7 +5528,7 @@
     TileCount: 5.000000
     TileZone: Rect
     TextureStretch: FitWidth
-  BlendMode: PremultipliedAlpha
+  BlendMode: PremultipliedAlphaAuto
   Outline: !<OutlineSettings>
     Enabled: false
     Fill: !<TextFill>
@@ -5587,12 +5668,12 @@
     {}
   ScriptInputs:
     "":
-      tutorialNotificationInput: !<MappingBased.AssignableType> e2fdc818-db4a-438b-8881-f680a34eea8b
-      mappingProgressInput: !<MappingBased.AssignableType_1> 45b4a924-e91d-4cb4-891c-3e750e140a88
-      progressBarParametersInput: !<MappingBased.AssignableType_2> 82d38bf0-ea55-46c0-ae27-6b602088b6a8
-      textMappingHintInput: !<MappingBased.AssignableType_3> 8154ad26-1deb-4db9-b8a0-841fef68df31
-      textMappingHintTimingsInput: !<MappingBased.AssignableType_4> d68da9c9-4e30-44d9-b2ab-8a114683d479
-      tutorialParametersInput: !<MappingBased.AssignableType_5> acb38fae-9ef7-40a4-9d98-2f2ad2c7dd8c
+      tutorialNotificationInput: !<MappingBased.AssignableType_1> e2fdc818-db4a-438b-8881-f680a34eea8b
+      mappingProgressInput: !<MappingBased.AssignableType_2> 45b4a924-e91d-4cb4-891c-3e750e140a88
+      progressBarParametersInput: !<MappingBased.AssignableType_3> 82d38bf0-ea55-46c0-ae27-6b602088b6a8
+      textMappingHintInput: !<MappingBased.AssignableType_4> 8154ad26-1deb-4db9-b8a0-841fef68df31
+      textMappingHintTimingsInput: !<MappingBased.AssignableType_5> d68da9c9-4e30-44d9-b2ab-8a114683d479
+      tutorialParametersInput: !<MappingBased.AssignableType_6> acb38fae-9ef7-40a4-9d98-2f2ad2c7dd8c
   ScriptTypes:
     "":
       {}
@@ -5653,6 +5734,7 @@
     hasSegmentScaleCompensation: false
   RawMode: true
   ForceBasic: true
+  EnableDebugRender: false
   Anchor:
     left: -10.000000
     bottom: -13.100000
@@ -5676,7 +5758,7 @@
   ScriptInputs:
     "":
       showLogs: false
-      PlayerVisuals: !<MappingBased.AssignableType> 4777e408-6610-41a7-b07c-ac300141d63c
+      PlayerVisuals: !<MappingBased.AssignableType_1> 4777e408-6610-41a7-b07c-ac300141d63c
   ScriptTypes:
     "":
       {}
@@ -5858,17 +5940,21 @@
   ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowDensity: 1.000000
   Text: Text
+  CustomMaterial: !<reference> 00000000-0000-0000-0000-000000000000
   Editable: false
   ShowEditingPreview: true
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableRichText: false
   SizeToFit: false
-  FontSize: 48
-  Font: !<reference> 00000000-0000-0000-0000-000000000000
+  FontSize: 48.000000
+  FontSource: !<reference> 00000000-0000-0000-0000-000000000000
+  PreferredStyle: Regular
   LayoutRect:
     left: -7.500000
     bottom: -2.250000
     right: 7.500000
     top: 2.250000
+  DebugRenderLayoutRect: false
   OverflowVertical: Overflow
   OverflowHorizontal: Overflow
   Fill: !<TextFill>
@@ -5879,7 +5965,7 @@
     TileCount: 5.000000
     TileZone: Rect
     TextureStretch: FitWidth
-  BlendMode: PremultipliedAlpha
+  BlendMode: PremultipliedAlphaAuto
   Outline: !<OutlineSettings>
     Enabled: false
     Fill: !<TextFill>
@@ -6086,17 +6172,21 @@
   ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowDensity: 1.000000
   Text: Singleplayer
+  CustomMaterial: !<reference> 00000000-0000-0000-0000-000000000000
   Editable: false
   ShowEditingPreview: true
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableRichText: false
   SizeToFit: false
-  FontSize: 48
-  Font: !<reference> 9ffb5645-0a59-4e86-ad3e-22bacfb24ebe
+  FontSize: 48.000000
+  FontSource: !<reference> 9ffb5645-0a59-4e86-ad3e-22bacfb24ebe
+  PreferredStyle: Regular
   LayoutRect:
     left: -7.500000
     bottom: -2.250000
     right: 7.500000
     top: 2.250000
+  DebugRenderLayoutRect: false
   OverflowVertical: Overflow
   OverflowHorizontal: Overflow
   Fill: !<TextFill>
@@ -6107,7 +6197,7 @@
     TileCount: 5.000000
     TileZone: Rect
     TextureStretch: FitWidth
-  BlendMode: PremultipliedAlpha
+  BlendMode: PremultipliedAlphaAuto
   Outline: !<OutlineSettings>
     Enabled: false
     Fill: !<TextFill>
@@ -6220,7 +6310,7 @@
     {}
   ScriptInputs:
     "":
-      instantiator: !<MappingBased.AssignableType> e7080619-fee0-4ae3-9149-a98d028124a5
+      instantiator: !<MappingBased.AssignableType_1> e7080619-fee0-4ae3-9149-a98d028124a5
       prefab: !<reference.ObjectPrefab> 1f9e33dc-e464-491d-b435-dc1703b3f5a3
   ScriptTypes:
     "":
@@ -6248,6 +6338,7 @@
     hasSegmentScaleCompensation: false
   RawMode: true
   ForceBasic: true
+  EnableDebugRender: false
   Anchor:
     left: 0.769216
     bottom: 0.388230
@@ -6271,17 +6362,21 @@
   ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowDensity: 1.000000
   Text: "• "
+  CustomMaterial: !<reference> 00000000-0000-0000-0000-000000000000
   Editable: false
   ShowEditingPreview: true
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableRichText: false
   SizeToFit: false
-  FontSize: 38
-  Font: !<reference> 9ffb5645-0a59-4e86-ad3e-22bacfb24ebe
+  FontSize: 38.000000
+  FontSource: !<reference> 9ffb5645-0a59-4e86-ad3e-22bacfb24ebe
+  PreferredStyle: Regular
   LayoutRect:
     left: -10.200000
     bottom: -2.250000
     right: 7.500000
     top: 2.250000
+  DebugRenderLayoutRect: false
   OverflowVertical: Overflow
   OverflowHorizontal: Overflow
   Fill: !<TextFill>
@@ -6292,7 +6387,7 @@
     TileCount: 5.000000
     TileZone: Rect
     TextureStretch: FitWidth
-  BlendMode: PremultipliedAlpha
+  BlendMode: PremultipliedAlphaAuto
   Outline: !<OutlineSettings>
     Enabled: false
     Fill: !<TextFill>
@@ -6379,6 +6474,7 @@
     hasSegmentScaleCompensation: false
   RawMode: true
   ForceBasic: true
+  EnableDebugRender: false
   Anchor:
     left: 0.271366
     bottom: 0.268068
@@ -6496,17 +6592,21 @@
   ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowDensity: 1.000000
   Text: "• "
+  CustomMaterial: !<reference> 00000000-0000-0000-0000-000000000000
   Editable: false
   ShowEditingPreview: true
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableRichText: false
   SizeToFit: false
-  FontSize: 38
-  Font: !<reference> 9ffb5645-0a59-4e86-ad3e-22bacfb24ebe
+  FontSize: 38.000000
+  FontSource: !<reference> 9ffb5645-0a59-4e86-ad3e-22bacfb24ebe
+  PreferredStyle: Regular
   LayoutRect:
     left: -10.200000
     bottom: -2.250000
     right: 7.500000
     top: 2.250000
+  DebugRenderLayoutRect: false
   OverflowVertical: Overflow
   OverflowHorizontal: Overflow
   Fill: !<TextFill>
@@ -6517,7 +6617,7 @@
     TileCount: 5.000000
     TileZone: Rect
     TextureStretch: FitWidth
-  BlendMode: PremultipliedAlpha
+  BlendMode: PremultipliedAlphaAuto
   Outline: !<OutlineSettings>
     Enabled: false
     Fill: !<TextFill>
@@ -6611,7 +6711,7 @@
       syncEntityScript: !<reference.ScriptComponent> d94db7bf-e6aa-4d47-b214-fbbc58088f6d
       networkIdText: !<reference.Text> 4ddf60b5-9f9c-484f-b4eb-f232bcfadb32
       ownerDisplayNameText: !<reference.Text> c5596b8e-ee66-4913-acad-2f75cd221ce0
-      ownershipButton: !<MappingBased.AssignableType> c706b876-fc72-4f6a-b266-7d545088ffe9
+      ownershipButton: !<MappingBased.AssignableType_1> c706b876-fc72-4f6a-b266-7d545088ffe9
       ownerIdText: !<reference.Text> 24946b29-57d5-49b6-b5bc-5a34ab3a76c8
       storagePropertyText: !<reference.Text> 9aa3d2d6-2405-4ef5-a091-3eca9c119ed8
   ScriptTypes:
@@ -6664,17 +6764,21 @@
   ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowDensity: 1.000000
   Text: "• "
+  CustomMaterial: !<reference> 00000000-0000-0000-0000-000000000000
   Editable: false
   ShowEditingPreview: true
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableRichText: false
   SizeToFit: false
-  FontSize: 38
-  Font: !<reference> 9ffb5645-0a59-4e86-ad3e-22bacfb24ebe
+  FontSize: 38.000000
+  FontSource: !<reference> 9ffb5645-0a59-4e86-ad3e-22bacfb24ebe
+  PreferredStyle: Regular
   LayoutRect:
     left: -10.200000
     bottom: -2.250000
     right: 7.500000
     top: 2.250000
+  DebugRenderLayoutRect: false
   OverflowVertical: Overflow
   OverflowHorizontal: Overflow
   Fill: !<TextFill>
@@ -6685,7 +6789,7 @@
     TileCount: 5.000000
     TileZone: Rect
     TextureStretch: FitWidth
-  BlendMode: PremultipliedAlpha
+  BlendMode: PremultipliedAlphaAuto
   Outline: !<OutlineSettings>
     Enabled: false
     Fill: !<TextFill>
@@ -7030,6 +7134,7 @@
     hasSegmentScaleCompensation: false
   RawMode: true
   ForceBasic: true
+  EnableDebugRender: false
   Anchor:
     left: -1.000000
     bottom: -1.000000
@@ -7316,17 +7421,21 @@
   ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowDensity: 1.000000
   Text: "• "
+  CustomMaterial: !<reference> 00000000-0000-0000-0000-000000000000
   Editable: false
   ShowEditingPreview: true
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableRichText: false
   SizeToFit: false
-  FontSize: 38
-  Font: !<reference> 9ffb5645-0a59-4e86-ad3e-22bacfb24ebe
+  FontSize: 38.000000
+  FontSource: !<reference> 9ffb5645-0a59-4e86-ad3e-22bacfb24ebe
+  PreferredStyle: Regular
   LayoutRect:
     left: -10.200000
     bottom: -2.250000
     right: 7.500000
     top: 2.250000
+  DebugRenderLayoutRect: false
   OverflowVertical: Overflow
   OverflowHorizontal: Overflow
   Fill: !<TextFill>
@@ -7337,7 +7446,7 @@
     TileCount: 5.000000
     TileZone: Rect
     TextureStretch: FitWidth
-  BlendMode: PremultipliedAlpha
+  BlendMode: PremultipliedAlphaAuto
   Outline: !<OutlineSettings>
     Enabled: false
     Fill: !<TextFill>
@@ -7484,6 +7593,7 @@
     hasSegmentScaleCompensation: false
   RawMode: true
   ForceBasic: true
+  EnableDebugRender: false
   Anchor:
     left: -1.000000
     bottom: -1.000000
@@ -7779,17 +7889,21 @@
   ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowDensity: 1.000000
   Text: "• "
+  CustomMaterial: !<reference> 00000000-0000-0000-0000-000000000000
   Editable: false
   ShowEditingPreview: true
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableRichText: false
   SizeToFit: false
-  FontSize: 38
-  Font: !<reference> 9ffb5645-0a59-4e86-ad3e-22bacfb24ebe
+  FontSize: 38.000000
+  FontSource: !<reference> 9ffb5645-0a59-4e86-ad3e-22bacfb24ebe
+  PreferredStyle: Regular
   LayoutRect:
     left: -10.200000
     bottom: -2.250000
     right: 7.500000
     top: 2.250000
+  DebugRenderLayoutRect: false
   OverflowVertical: Overflow
   OverflowHorizontal: Overflow
   Fill: !<TextFill>
@@ -7800,7 +7914,7 @@
     TileCount: 5.000000
     TileZone: Rect
     TextureStretch: FitWidth
-  BlendMode: PremultipliedAlpha
+  BlendMode: PremultipliedAlphaAuto
   Outline: !<OutlineSettings>
     Enabled: false
     Fill: !<TextFill>
@@ -7914,17 +8028,21 @@
   ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowDensity: 1.000000
   Text: "Avoid plain, solid-colored walls."
+  CustomMaterial: !<reference> 00000000-0000-0000-0000-000000000000
   Editable: false
   ShowEditingPreview: true
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableRichText: false
   SizeToFit: false
-  FontSize: 37
-  Font: !<reference> bffbb763-00a8-4695-9422-8bb02f3fdb83
+  FontSize: 37.000000
+  FontSource: !<reference> bffbb763-00a8-4695-9422-8bb02f3fdb83
+  PreferredStyle: Regular
   LayoutRect:
     left: -9.100000
     bottom: -2.250000
     right: 10.500000
     top: 2.250000
+  DebugRenderLayoutRect: false
   OverflowVertical: Overflow
   OverflowHorizontal: Wrap
   Fill: !<TextFill>
@@ -7935,7 +8053,7 @@
     TileCount: 5.000000
     TileZone: Rect
     TextureStretch: FitWidth
-  BlendMode: PremultipliedAlpha
+  BlendMode: PremultipliedAlphaAuto
   Outline: !<OutlineSettings>
     Enabled: false
     Fill: !<TextFill>
@@ -8025,6 +8143,7 @@
     hasSegmentScaleCompensation: false
   RawMode: true
   ForceBasic: true
+  EnableDebugRender: false
   Anchor:
     left: -1.000000
     bottom: -1.125000
@@ -8135,17 +8254,21 @@
   ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowDensity: 1.000000
   Text: "• "
+  CustomMaterial: !<reference> 00000000-0000-0000-0000-000000000000
   Editable: false
   ShowEditingPreview: true
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableRichText: false
   SizeToFit: false
-  FontSize: 38
-  Font: !<reference> 9ffb5645-0a59-4e86-ad3e-22bacfb24ebe
+  FontSize: 38.000000
+  FontSource: !<reference> 9ffb5645-0a59-4e86-ad3e-22bacfb24ebe
+  PreferredStyle: Regular
   LayoutRect:
     left: -10.200000
     bottom: -2.250000
     right: 7.500000
     top: 2.250000
+  DebugRenderLayoutRect: false
   OverflowVertical: Overflow
   OverflowHorizontal: Overflow
   Fill: !<TextFill>
@@ -8156,7 +8279,7 @@
     TileCount: 5.000000
     TileZone: Rect
     TextureStretch: FitWidth
-  BlendMode: PremultipliedAlpha
+  BlendMode: PremultipliedAlphaAuto
   Outline: !<OutlineSettings>
     Enabled: false
     Fill: !<TextFill>
@@ -8365,7 +8488,7 @@
       handType: right
       _meshType: IndexThumb
       selectVisual: Default
-      handInteractor: !<MappingBased.AssignableType> b8d25015-d268-45d8-a268-706bf2e17fdd
+      handInteractor: !<MappingBased.AssignableType_1> b8d25015-d268-45d8-a268-706bf2e17fdd
       handMeshFull: !<reference.RenderMeshVisual> d5928f37-42e3-4668-a51b-572ee1740824
       handMeshIndexThumb: !<reference.RenderMeshVisual> a9e7f3ae-07cd-45c2-b34e-e345636bfa1c
       handMeshPin: !<reference.RenderMeshVisual> 00000000-0000-0000-0000-000000000000
@@ -8600,6 +8723,7 @@
     hasSegmentScaleCompensation: false
   RawMode: true
   ForceBasic: false
+  EnableDebugRender: false
   Anchor:
     left: 0.441023
     bottom: 0.382943
@@ -8648,6 +8772,7 @@
     hasSegmentScaleCompensation: false
   RawMode: true
   ForceBasic: true
+  EnableDebugRender: false
   Anchor:
     left: 0.605719
     bottom: 0.505896
@@ -8891,6 +9016,7 @@
     hasSegmentScaleCompensation: false
   RawMode: true
   ForceBasic: true
+  EnableDebugRender: false
   Anchor:
     left: 0.000000
     bottom: 1.200000
@@ -9059,8 +9185,8 @@
     {}
   ScriptInputs:
     "":
-      mappingUnsuccessfulNotification: !<MappingBased.AssignableType> bce2dfa8-6018-4598-9419-7e1e0f730343
-      alignUnsuccessfulNotification: !<MappingBased.AssignableType_1> 384999ac-0ce7-4122-baf3-61e8d81779b4
+      mappingUnsuccessfulNotification: !<MappingBased.AssignableType_1> bce2dfa8-6018-4598-9419-7e1e0f730343
+      alignUnsuccessfulNotification: !<MappingBased.AssignableType_2> 384999ac-0ce7-4122-baf3-61e8d81779b4
   ScriptTypes:
     "":
       {}
@@ -9128,6 +9254,7 @@
   PositionTension: 30.000000
   RotationTension: 30.000000
   ForceCompound: false
+  ExcludeFromParentCompounding: false
   Intangible: false
   ShowCollider: false
   Dynamic: false
@@ -9295,17 +9422,21 @@
   ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowDensity: 1.000000
   Text: Move steadily
+  CustomMaterial: !<reference> 00000000-0000-0000-0000-000000000000
   Editable: false
   ShowEditingPreview: true
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableRichText: false
   SizeToFit: false
-  FontSize: 37
-  Font: !<reference> bffbb763-00a8-4695-9422-8bb02f3fdb83
+  FontSize: 37.000000
+  FontSource: !<reference> bffbb763-00a8-4695-9422-8bb02f3fdb83
+  PreferredStyle: Regular
   LayoutRect:
     left: -9.100000
     bottom: -2.250000
     right: 10.500000
     top: 2.250000
+  DebugRenderLayoutRect: false
   OverflowVertical: Overflow
   OverflowHorizontal: Wrap
   Fill: !<TextFill>
@@ -9316,7 +9447,7 @@
     TileCount: 5.000000
     TileZone: Rect
     TextureStretch: FitWidth
-  BlendMode: PremultipliedAlpha
+  BlendMode: PremultipliedAlphaAuto
   Outline: !<OutlineSettings>
     Enabled: false
     Fill: !<TextFill>
@@ -9524,7 +9655,7 @@
       handType: left
       _meshType: IndexThumb
       selectVisual: Default
-      handInteractor: !<MappingBased.AssignableType> be7c96c0-f7d0-4566-8254-99cfdcad02b0
+      handInteractor: !<MappingBased.AssignableType_1> be7c96c0-f7d0-4566-8254-99cfdcad02b0
       handMeshFull: !<reference.RenderMeshVisual> 48ac1e64-5818-485f-af57-cf4bb753e242
       handMeshIndexThumb: !<reference.RenderMeshVisual> 68afd71c-e047-4986-aee7-97013fb5bc59
       handMeshPin: !<reference.RenderMeshVisual> 7bd149c0-b13b-44e4-b2a0-aec57178339c
@@ -9662,6 +9793,7 @@
     hasSegmentScaleCompensation: false
   RawMode: true
   ForceBasic: true
+  EnableDebugRender: false
   Anchor:
     left: -1.000000
     bottom: -1.000000
@@ -9695,6 +9827,7 @@
     hasSegmentScaleCompensation: false
   RawMode: true
   ForceBasic: true
+  EnableDebugRender: false
   Anchor:
     left: 0.602564
     bottom: 0.626109
@@ -9769,6 +9902,7 @@
     hasSegmentScaleCompensation: false
   RawMode: true
   ForceBasic: true
+  EnableDebugRender: false
   Anchor:
     left: -1.000000
     bottom: -1.000000
@@ -10872,6 +11006,7 @@
     hasSegmentScaleCompensation: false
   RawMode: true
   ForceBasic: true
+  EnableDebugRender: false
   Anchor:
     left: 0.437520
     bottom: 0.146516
@@ -10920,6 +11055,7 @@
     hasSegmentScaleCompensation: false
   RawMode: true
   ForceBasic: true
+  EnableDebugRender: false
   Anchor:
     left: 0.266346
     bottom: 0.626475
@@ -11250,6 +11386,7 @@
     hasSegmentScaleCompensation: false
   RawMode: true
   ForceBasic: true
+  EnableDebugRender: false
   Anchor:
     left: -0.276896
     bottom: -1.842096
@@ -11892,17 +12029,21 @@
   ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowDensity: 1.000000
   Text: Make sure furniture and objects are in the same place for better detection.
+  CustomMaterial: !<reference> 00000000-0000-0000-0000-000000000000
   Editable: false
   ShowEditingPreview: true
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableRichText: false
   SizeToFit: false
-  FontSize: 37
-  Font: !<reference> 9ffb5645-0a59-4e86-ad3e-22bacfb24ebe
+  FontSize: 37.000000
+  FontSource: !<reference> 9ffb5645-0a59-4e86-ad3e-22bacfb24ebe
+  PreferredStyle: Regular
   LayoutRect:
     left: -9.100000
     bottom: -2.250000
     right: 10.500000
     top: 2.250000
+  DebugRenderLayoutRect: false
   OverflowVertical: Overflow
   OverflowHorizontal: Wrap
   Fill: !<TextFill>
@@ -11913,7 +12054,7 @@
     TileCount: 5.000000
     TileZone: Rect
     TextureStretch: FitWidth
-  BlendMode: PremultipliedAlpha
+  BlendMode: PremultipliedAlphaAuto
   Outline: !<OutlineSettings>
     Enabled: false
     Fill: !<TextFill>
@@ -11973,17 +12114,21 @@
   ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowDensity: 1.000000
   Text: Text
+  CustomMaterial: !<reference> 00000000-0000-0000-0000-000000000000
   Editable: false
   ShowEditingPreview: true
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableRichText: false
   SizeToFit: false
-  FontSize: 200
-  Font: !<reference> 00000000-0000-0000-0000-000000000000
+  FontSize: 200.000000
+  FontSource: !<reference> 00000000-0000-0000-0000-000000000000
+  PreferredStyle: Regular
   LayoutRect:
     left: -7.500000
     bottom: -2.250000
     right: 7.500000
     top: 2.250000
+  DebugRenderLayoutRect: false
   OverflowVertical: Overflow
   OverflowHorizontal: Overflow
   Fill: !<TextFill>
@@ -11994,7 +12139,7 @@
     TileCount: 5.000000
     TileZone: Rect
     TextureStretch: FitWidth
-  BlendMode: PremultipliedAlpha
+  BlendMode: PremultipliedAlphaAuto
   Outline: !<OutlineSettings>
     Enabled: false
     Fill: !<TextFill>
@@ -12084,17 +12229,21 @@
   ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowDensity: 1.000000
   Text: Detailed environments provide more information.
+  CustomMaterial: !<reference> 00000000-0000-0000-0000-000000000000
   Editable: false
   ShowEditingPreview: true
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableRichText: false
   SizeToFit: false
-  FontSize: 37
-  Font: !<reference> 9ffb5645-0a59-4e86-ad3e-22bacfb24ebe
+  FontSize: 37.000000
+  FontSource: !<reference> 9ffb5645-0a59-4e86-ad3e-22bacfb24ebe
+  PreferredStyle: Regular
   LayoutRect:
     left: -9.100000
     bottom: -2.250000
     right: 10.500000
     top: 2.250000
+  DebugRenderLayoutRect: false
   OverflowVertical: Overflow
   OverflowHorizontal: Wrap
   Fill: !<TextFill>
@@ -12105,7 +12254,7 @@
     TileCount: 5.000000
     TileZone: Rect
     TextureStretch: FitWidth
-  BlendMode: PremultipliedAlpha
+  BlendMode: PremultipliedAlphaAuto
   Outline: !<OutlineSettings>
     Enabled: false
     Fill: !<TextFill>
@@ -12291,17 +12440,21 @@
   ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowDensity: 1.000000
   Text: Text
+  CustomMaterial: !<reference> 00000000-0000-0000-0000-000000000000
   Editable: false
   ShowEditingPreview: true
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableRichText: false
   SizeToFit: false
-  FontSize: 48
-  Font: !<reference> 00000000-0000-0000-0000-000000000000
+  FontSize: 48.000000
+  FontSource: !<reference> 00000000-0000-0000-0000-000000000000
+  PreferredStyle: Regular
   LayoutRect:
     left: -7.500000
     bottom: -2.250000
     right: 7.500000
     top: 2.250000
+  DebugRenderLayoutRect: false
   OverflowVertical: Overflow
   OverflowHorizontal: Overflow
   Fill: !<TextFill>
@@ -12312,7 +12465,7 @@
     TileCount: 5.000000
     TileZone: Rect
     TextureStretch: FitWidth
-  BlendMode: PremultipliedAlpha
+  BlendMode: PremultipliedAlphaAuto
   Outline: !<OutlineSettings>
     Enabled: false
     Fill: !<TextFill>
@@ -12397,6 +12550,7 @@
     hasSegmentScaleCompensation: false
   RawMode: true
   ForceBasic: true
+  EnableDebugRender: false
   Anchor:
     left: -1.000000
     bottom: -1.000000
@@ -12642,6 +12796,7 @@
   PositionTension: 30.000000
   RotationTension: 30.000000
   ForceCompound: false
+  ExcludeFromParentCompounding: false
   Intangible: false
   ShowCollider: false
 - !<SceneObject/a1dff91a-f06a-4aea-b8ca-865b1b8b196f>
@@ -12672,17 +12827,21 @@
   ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowDensity: 1.000000
   Text: "• "
+  CustomMaterial: !<reference> 00000000-0000-0000-0000-000000000000
   Editable: false
   ShowEditingPreview: true
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableRichText: false
   SizeToFit: false
-  FontSize: 38
-  Font: !<reference> 9ffb5645-0a59-4e86-ad3e-22bacfb24ebe
+  FontSize: 38.000000
+  FontSource: !<reference> 9ffb5645-0a59-4e86-ad3e-22bacfb24ebe
+  PreferredStyle: Regular
   LayoutRect:
     left: -10.200000
     bottom: -2.250000
     right: 7.500000
     top: 2.250000
+  DebugRenderLayoutRect: false
   OverflowVertical: Overflow
   OverflowHorizontal: Overflow
   Fill: !<TextFill>
@@ -12693,7 +12852,7 @@
     TileCount: 5.000000
     TileZone: Rect
     TextureStretch: FitWidth
-  BlendMode: PremultipliedAlpha
+  BlendMode: PremultipliedAlphaAuto
   Outline: !<OutlineSettings>
     Enabled: false
     Fill: !<TextFill>
@@ -12779,6 +12938,7 @@
     hasSegmentScaleCompensation: false
   RawMode: true
   ForceBasic: true
+  EnableDebugRender: false
   Anchor:
     left: -1.000000
     bottom: -1.000000
@@ -12946,6 +13106,7 @@
     hasSegmentScaleCompensation: false
   RawMode: true
   ForceBasic: true
+  EnableDebugRender: false
   Anchor:
     left: 0.770203
     bottom: 0.267152
@@ -13165,17 +13326,21 @@
   ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowDensity: 1.000000
   Text: Test
+  CustomMaterial: !<reference> 00000000-0000-0000-0000-000000000000
   Editable: false
   ShowEditingPreview: true
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableRichText: false
   SizeToFit: false
-  FontSize: 32
-  Font: !<reference> 00000000-0000-0000-0000-000000000000
+  FontSize: 32.000000
+  FontSource: !<reference> 00000000-0000-0000-0000-000000000000
+  PreferredStyle: Regular
   LayoutRect:
     left: -7.500000
     bottom: -2.250000
     right: 7.500000
     top: 2.250000
+  DebugRenderLayoutRect: false
   OverflowVertical: Overflow
   OverflowHorizontal: Overflow
   Fill: !<TextFill>
@@ -13186,7 +13351,7 @@
     TileCount: 5.000000
     TileZone: Rect
     TextureStretch: FitWidth
-  BlendMode: PremultipliedAlpha
+  BlendMode: PremultipliedAlphaAuto
   Outline: !<OutlineSettings>
     Enabled: false
     Fill: !<TextFill>
@@ -13240,11 +13405,14 @@
   Enabled: true
   UnitType: World
   SortingType: Hierarchy
-  WorldSpaceRect:
+  OffsetUnit: World
+  LayoutRect:
     left: -3.750000
     bottom: -1.050000
     right: 3.750000
     top: 1.050000
+  DebugRenderLayoutRect: false
+  BasisResolution: {x: 1080.000000, y: 1920.000000}
 - !<Text/aa3c324f-a6ec-4c8a-926f-95b290e6d7ce>
   PrefabRemaps:
     []
@@ -13258,17 +13426,21 @@
   ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowDensity: 1.000000
   Text: Ensure surroundings have objects and patterns.
+  CustomMaterial: !<reference> 00000000-0000-0000-0000-000000000000
   Editable: false
   ShowEditingPreview: true
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableRichText: false
   SizeToFit: false
-  FontSize: 38
-  Font: !<reference> bffbb763-00a8-4695-9422-8bb02f3fdb83
+  FontSize: 38.000000
+  FontSource: !<reference> bffbb763-00a8-4695-9422-8bb02f3fdb83
+  PreferredStyle: Regular
   LayoutRect:
     left: -9.100000
     bottom: -2.250000
     right: 10.500000
     top: 2.250000
+  DebugRenderLayoutRect: false
   OverflowVertical: Overflow
   OverflowHorizontal: Wrap
   Fill: !<TextFill>
@@ -13279,7 +13451,7 @@
     TileCount: 5.000000
     TileZone: Rect
     TextureStretch: FitWidth
-  BlendMode: PremultipliedAlpha
+  BlendMode: PremultipliedAlphaAuto
   Outline: !<OutlineSettings>
     Enabled: false
     Fill: !<TextFill>
@@ -13340,7 +13512,7 @@
       Weight: 0.000000
       PlaybackSpeed: 0.550000
       Begin: 0.000000
-      End: 238.000000
+      End: 7.933333
       Offset: 0.000000
       Reversed: false
       Disabled: false
@@ -13352,8 +13524,8 @@
       Name: Mapping
       Weight: 0.000000
       PlaybackSpeed: 0.550000
-      Begin: 240.000000
-      End: 400.000000
+      Begin: 8.000000
+      End: 13.333333
       Offset: 0.000000
       Reversed: false
       Disabled: false
@@ -13388,17 +13560,21 @@
   ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowDensity: 1.000000
   Text: Text
+  CustomMaterial: !<reference> 00000000-0000-0000-0000-000000000000
   Editable: false
   ShowEditingPreview: true
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableRichText: false
   SizeToFit: false
-  FontSize: 32
-  Font: !<reference> 00000000-0000-0000-0000-000000000000
+  FontSize: 32.000000
+  FontSource: !<reference> 00000000-0000-0000-0000-000000000000
+  PreferredStyle: Regular
   LayoutRect:
     left: -7.500000
     bottom: -2.250000
     right: 7.500000
     top: 2.250000
+  DebugRenderLayoutRect: false
   OverflowVertical: Overflow
   OverflowHorizontal: Overflow
   Fill: !<TextFill>
@@ -13409,7 +13585,7 @@
     TileCount: 5.000000
     TileZone: Rect
     TextureStretch: FitWidth
-  BlendMode: PremultipliedAlpha
+  BlendMode: PremultipliedAlphaAuto
   Outline: !<OutlineSettings>
     Enabled: false
     Fill: !<TextFill>
@@ -13484,17 +13660,21 @@
   ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowDensity: 1.000000
   Text: Show P2 the group start point
+  CustomMaterial: !<reference> 00000000-0000-0000-0000-000000000000
   Editable: false
   ShowEditingPreview: true
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableRichText: false
   SizeToFit: false
-  FontSize: 40
-  Font: !<reference> bffbb763-00a8-4695-9422-8bb02f3fdb83
+  FontSize: 40.000000
+  FontSource: !<reference> bffbb763-00a8-4695-9422-8bb02f3fdb83
+  PreferredStyle: Regular
   LayoutRect:
     left: -10.000000
     bottom: 0.000000
     right: 10.000000
     top: 0.000000
+  DebugRenderLayoutRect: false
   OverflowVertical: Overflow
   OverflowHorizontal: Wrap
   Fill: !<TextFill>
@@ -13505,7 +13685,7 @@
     TileCount: 5.000000
     TileZone: Rect
     TextureStretch: FitWidth
-  BlendMode: PremultipliedAlpha
+  BlendMode: PremultipliedAlphaAuto
   Outline: !<OutlineSettings>
     Enabled: false
     Fill: !<TextFill>
@@ -13740,17 +13920,21 @@
   ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowDensity: 1.000000
   Text: Good lighting makes details visible.
+  CustomMaterial: !<reference> 00000000-0000-0000-0000-000000000000
   Editable: false
   ShowEditingPreview: true
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableRichText: false
   SizeToFit: false
-  FontSize: 37
-  Font: !<reference> 9ffb5645-0a59-4e86-ad3e-22bacfb24ebe
+  FontSize: 37.000000
+  FontSource: !<reference> 9ffb5645-0a59-4e86-ad3e-22bacfb24ebe
+  PreferredStyle: Regular
   LayoutRect:
     left: -9.100000
     bottom: -2.250000
     right: 10.500000
     top: 2.250000
+  DebugRenderLayoutRect: false
   OverflowVertical: Overflow
   OverflowHorizontal: Wrap
   Fill: !<TextFill>
@@ -13761,7 +13945,7 @@
     TileCount: 5.000000
     TileZone: Rect
     TextureStretch: FitWidth
-  BlendMode: PremultipliedAlpha
+  BlendMode: PremultipliedAlphaAuto
   Outline: !<OutlineSettings>
     Enabled: false
     Fill: !<TextFill>
@@ -13892,6 +14076,7 @@
     hasSegmentScaleCompensation: false
   RawMode: true
   ForceBasic: true
+  EnableDebugRender: false
   Anchor:
     left: 0.099585
     bottom: 0.626608
@@ -13970,17 +14155,21 @@
   ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowDensity: 1.000000
   Text: "Ensure lighting conditions haven't changed"
+  CustomMaterial: !<reference> 00000000-0000-0000-0000-000000000000
   Editable: false
   ShowEditingPreview: true
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableRichText: false
   SizeToFit: false
-  FontSize: 37
-  Font: !<reference> bffbb763-00a8-4695-9422-8bb02f3fdb83
+  FontSize: 37.000000
+  FontSource: !<reference> bffbb763-00a8-4695-9422-8bb02f3fdb83
+  PreferredStyle: Regular
   LayoutRect:
     left: -9.100000
     bottom: -2.250000
     right: 10.500000
     top: 2.250000
+  DebugRenderLayoutRect: false
   OverflowVertical: Overflow
   OverflowHorizontal: Wrap
   Fill: !<TextFill>
@@ -13991,7 +14180,7 @@
     TileCount: 5.000000
     TileZone: Rect
     TextureStretch: FitWidth
-  BlendMode: PremultipliedAlpha
+  BlendMode: PremultipliedAlphaAuto
   Outline: !<OutlineSettings>
     Enabled: false
     Fill: !<TextFill>
@@ -14129,6 +14318,7 @@
     hasSegmentScaleCompensation: false
   RawMode: true
   ForceBasic: true
+  EnableDebugRender: false
   Anchor:
     left: -1.000000
     bottom: -1.000000
@@ -14511,17 +14701,21 @@
   ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowDensity: 1.000000
   Text: Lateral movements improve quality and help avoid missing details.
+  CustomMaterial: !<reference> 00000000-0000-0000-0000-000000000000
   Editable: false
   ShowEditingPreview: true
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableRichText: false
   SizeToFit: false
-  FontSize: 37
-  Font: !<reference> 9ffb5645-0a59-4e86-ad3e-22bacfb24ebe
+  FontSize: 37.000000
+  FontSource: !<reference> 9ffb5645-0a59-4e86-ad3e-22bacfb24ebe
+  PreferredStyle: Regular
   LayoutRect:
     left: -9.100000
     bottom: -2.250000
     right: 10.500000
     top: 2.250000
+  DebugRenderLayoutRect: false
   OverflowVertical: Overflow
   OverflowHorizontal: Wrap
   Fill: !<TextFill>
@@ -14532,7 +14726,7 @@
     TileCount: 5.000000
     TileZone: Rect
     TextureStretch: FitWidth
-  BlendMode: PremultipliedAlpha
+  BlendMode: PremultipliedAlphaAuto
   Outline: !<OutlineSettings>
     Enabled: false
     Fill: !<TextFill>
@@ -14602,6 +14796,7 @@
     hasSegmentScaleCompensation: false
   RawMode: true
   ForceBasic: true
+  EnableDebugRender: false
   Anchor:
     left: 0.604306
     bottom: 0.385956
@@ -14693,17 +14888,21 @@
   ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowDensity: 1.000000
   Text: This helps with better detection.
+  CustomMaterial: !<reference> 00000000-0000-0000-0000-000000000000
   Editable: false
   ShowEditingPreview: true
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableRichText: false
   SizeToFit: false
-  FontSize: 38
-  Font: !<reference> 9ffb5645-0a59-4e86-ad3e-22bacfb24ebe
+  FontSize: 38.000000
+  FontSource: !<reference> 9ffb5645-0a59-4e86-ad3e-22bacfb24ebe
+  PreferredStyle: Regular
   LayoutRect:
     left: -9.100000
     bottom: -2.250000
     right: 10.500000
     top: 2.250000
+  DebugRenderLayoutRect: false
   OverflowVertical: Overflow
   OverflowHorizontal: Wrap
   Fill: !<TextFill>
@@ -14714,7 +14913,7 @@
     TileCount: 5.000000
     TileZone: Rect
     TextureStretch: FitWidth
-  BlendMode: PremultipliedAlpha
+  BlendMode: PremultipliedAlphaAuto
   Outline: !<OutlineSettings>
     Enabled: false
     Fill: !<TextFill>
@@ -14789,17 +14988,21 @@
   ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowDensity: 1.000000
   Text: Wait for %P1% to set things up
+  CustomMaterial: !<reference> 00000000-0000-0000-0000-000000000000
   Editable: false
   ShowEditingPreview: true
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableRichText: false
   SizeToFit: false
-  FontSize: 27
-  Font: !<reference> bffbb763-00a8-4695-9422-8bb02f3fdb83
+  FontSize: 27.000000
+  FontSource: !<reference> bffbb763-00a8-4695-9422-8bb02f3fdb83
+  PreferredStyle: Regular
   LayoutRect:
     left: -5.600000
     bottom: -2.250000
     right: 5.600000
     top: 2.250000
+  DebugRenderLayoutRect: false
   OverflowVertical: Overflow
   OverflowHorizontal: Wrap
   Fill: !<TextFill>
@@ -14810,7 +15013,7 @@
     TileCount: 5.000000
     TileZone: Rect
     TextureStretch: FitWidth
-  BlendMode: PremultipliedAlpha
+  BlendMode: PremultipliedAlphaAuto
   Outline: !<OutlineSettings>
     Enabled: false
     Fill: !<TextFill>
@@ -14911,6 +15114,7 @@
     hasSegmentScaleCompensation: false
   RawMode: true
   ForceBasic: true
+  EnableDebugRender: false
   Anchor:
     left: -1.000000
     bottom: -1.000000
@@ -15166,17 +15370,21 @@
   ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowDensity: 1.000000
   Text: Text
+  CustomMaterial: !<reference> 00000000-0000-0000-0000-000000000000
   Editable: false
   ShowEditingPreview: true
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableRichText: false
   SizeToFit: false
-  FontSize: 200
-  Font: !<reference> 00000000-0000-0000-0000-000000000000
+  FontSize: 200.000000
+  FontSource: !<reference> 00000000-0000-0000-0000-000000000000
+  PreferredStyle: Regular
   LayoutRect:
     left: -7.500000
     bottom: -2.250000
     right: 7.500000
     top: 2.250000
+  DebugRenderLayoutRect: false
   OverflowVertical: Overflow
   OverflowHorizontal: Overflow
   Fill: !<TextFill>
@@ -15187,7 +15395,7 @@
     TileCount: 5.000000
     TileZone: Rect
     TextureStretch: FitWidth
-  BlendMode: PremultipliedAlpha
+  BlendMode: PremultipliedAlphaAuto
   Outline: !<OutlineSettings>
     Enabled: false
     Fill: !<TextFill>
@@ -15277,8 +15485,8 @@
         - !<reference> 989554a5-130a-4381-b5c3-ae60cc97728f
         - !<reference> af73c232-f198-4482-8ab2-97fee594a10a
         - !<reference> 22054f52-e869-4b94-9bc2-deb972594182
-      keepLookingButton: !<MappingBased.AssignableType> 723db8b4-e2f4-4f19-ab6e-c2f1cdd80bf1
-      keepLookingInteractable: !<MappingBased.AssignableType_1> 4bb56698-688f-462f-9584-dd28eec245e9
+      keepLookingButton: !<MappingBased.AssignableType_1> 723db8b4-e2f4-4f19-ab6e-c2f1cdd80bf1
+      keepLookingInteractable: !<MappingBased.AssignableType_2> 4bb56698-688f-462f-9584-dd28eec245e9
       keepLookingButtonMesh: !<reference.RenderMeshVisual> bb789398-be84-4aa4-9711-81bcd672c5b2
   ScriptTypes:
     "":
@@ -15447,17 +15655,21 @@
   ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowDensity: 1.000000
   Text: Improve lighting.
+  CustomMaterial: !<reference> 00000000-0000-0000-0000-000000000000
   Editable: false
   ShowEditingPreview: true
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableRichText: false
   SizeToFit: false
-  FontSize: 37
-  Font: !<reference> bffbb763-00a8-4695-9422-8bb02f3fdb83
+  FontSize: 37.000000
+  FontSource: !<reference> bffbb763-00a8-4695-9422-8bb02f3fdb83
+  PreferredStyle: Regular
   LayoutRect:
     left: -9.100000
     bottom: -2.250000
     right: 10.500000
     top: 2.250000
+  DebugRenderLayoutRect: false
   OverflowVertical: Overflow
   OverflowHorizontal: Wrap
   Fill: !<TextFill>
@@ -15468,7 +15680,7 @@
     TileCount: 5.000000
     TileZone: Rect
     TextureStretch: FitWidth
-  BlendMode: PremultipliedAlpha
+  BlendMode: PremultipliedAlphaAuto
   Outline: !<OutlineSettings>
     Enabled: false
     Fill: !<TextFill>
@@ -15538,6 +15750,7 @@
     hasSegmentScaleCompensation: false
   RawMode: true
   ForceBasic: true
+  EnableDebugRender: false
   Anchor:
     left: 0.103619
     bottom: 0.384832
@@ -15561,17 +15774,21 @@
   ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowDensity: 1.000000
   Text: Keep Looking
+  CustomMaterial: !<reference> 00000000-0000-0000-0000-000000000000
   Editable: false
   ShowEditingPreview: true
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableRichText: false
   SizeToFit: false
-  FontSize: 34
-  Font: !<reference> 9ffb5645-0a59-4e86-ad3e-22bacfb24ebe
+  FontSize: 34.000000
+  FontSource: !<reference> 9ffb5645-0a59-4e86-ad3e-22bacfb24ebe
+  PreferredStyle: Regular
   LayoutRect:
     left: -7.500000
     bottom: -2.250000
     right: 7.500000
     top: 2.250000
+  DebugRenderLayoutRect: false
   OverflowVertical: Overflow
   OverflowHorizontal: Overflow
   Fill: !<TextFill>
@@ -15582,7 +15799,7 @@
     TileCount: 5.000000
     TileZone: Rect
     TextureStretch: FitWidth
-  BlendMode: PremultipliedAlpha
+  BlendMode: PremultipliedAlphaAuto
   Outline: !<OutlineSettings>
     Enabled: false
     Fill: !<TextFill>
@@ -15667,6 +15884,7 @@
     hasSegmentScaleCompensation: false
   RawMode: true
   ForceBasic: true
+  EnableDebugRender: false
   Anchor:
     left: 0.767706
     bottom: 0.146242
@@ -15700,6 +15918,7 @@
     hasSegmentScaleCompensation: false
   RawMode: true
   ForceBasic: true
+  EnableDebugRender: false
   Anchor:
     left: -1.000000
     bottom: -1.000000
@@ -15768,11 +15987,14 @@
   Enabled: true
   UnitType: World
   SortingType: Hierarchy
-  WorldSpaceRect:
+  OffsetUnit: World
+  LayoutRect:
     left: -3.750000
     bottom: -1.050000
     right: 3.750000
     top: 1.050000
+  DebugRenderLayoutRect: false
+  BasisResolution: {x: 1080.000000, y: 1920.000000}
 - !<SceneObject/c141b889-6802-4e7f-801e-09d1f95d4cb1>
   PrefabRemaps:
     []
@@ -15875,6 +16097,7 @@
     hasSegmentScaleCompensation: false
   RawMode: true
   ForceBasic: true
+  EnableDebugRender: false
   Anchor:
     left: -1.000000
     bottom: -1.250000
@@ -15979,17 +16202,21 @@
   ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowDensity: 1.000000
   Text: Text
+  CustomMaterial: !<reference> 00000000-0000-0000-0000-000000000000
   Editable: false
   ShowEditingPreview: true
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableRichText: false
   SizeToFit: false
-  FontSize: 48
-  Font: !<reference> 00000000-0000-0000-0000-000000000000
+  FontSize: 48.000000
+  FontSource: !<reference> 00000000-0000-0000-0000-000000000000
+  PreferredStyle: Regular
   LayoutRect:
     left: -7.500000
     bottom: -2.250000
     right: 7.500000
     top: 2.250000
+  DebugRenderLayoutRect: false
   OverflowVertical: Overflow
   OverflowHorizontal: Overflow
   Fill: !<TextFill>
@@ -16000,7 +16227,7 @@
     TileCount: 5.000000
     TileZone: Rect
     TextureStretch: FitWidth
-  BlendMode: PremultipliedAlpha
+  BlendMode: PremultipliedAlphaAuto
   Outline: !<OutlineSettings>
     Enabled: false
     Fill: !<TextFill>
@@ -16150,17 +16377,21 @@
   ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowDensity: 1.000000
   Text: Keep Looking
+  CustomMaterial: !<reference> 00000000-0000-0000-0000-000000000000
   Editable: false
   ShowEditingPreview: true
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableRichText: false
   SizeToFit: false
-  FontSize: 34
-  Font: !<reference> 9ffb5645-0a59-4e86-ad3e-22bacfb24ebe
+  FontSize: 34.000000
+  FontSource: !<reference> 9ffb5645-0a59-4e86-ad3e-22bacfb24ebe
+  PreferredStyle: Regular
   LayoutRect:
     left: -7.500000
     bottom: -2.250000
     right: 7.500000
     top: 2.250000
+  DebugRenderLayoutRect: false
   OverflowVertical: Overflow
   OverflowHorizontal: Overflow
   Fill: !<TextFill>
@@ -16171,7 +16402,7 @@
     TileCount: 5.000000
     TileZone: Rect
     TextureStretch: FitWidth
-  BlendMode: PremultipliedAlpha
+  BlendMode: PremultipliedAlphaAuto
   Outline: !<OutlineSettings>
     Enabled: false
     Fill: !<TextFill>
@@ -16364,11 +16595,11 @@
     {}
   ScriptInputs:
     "":
-      tutorialNotificationInput: !<MappingBased.AssignableType> e2fdc818-db4a-438b-8881-f680a34eea8b
-      textMappingHintInput: !<MappingBased.AssignableType_1> 8154ad26-1deb-4db9-b8a0-841fef68df31
+      tutorialNotificationInput: !<MappingBased.AssignableType_1> e2fdc818-db4a-438b-8881-f680a34eea8b
+      textMappingHintInput: !<MappingBased.AssignableType_2> 8154ad26-1deb-4db9-b8a0-841fef68df31
       spinner: !<reference.SceneObject> 2b9ac2ec-f25a-4707-b7c0-8a128b0c9410
-      textMappingHintTimingsInput: !<MappingBased.AssignableType_2> d68da9c9-4e30-44d9-b2ab-8a114683d479
-      tutorialParametersInput: !<MappingBased.AssignableType_3> acb38fae-9ef7-40a4-9d98-2f2ad2c7dd8c
+      textMappingHintTimingsInput: !<MappingBased.AssignableType_3> d68da9c9-4e30-44d9-b2ab-8a114683d479
+      tutorialParametersInput: !<MappingBased.AssignableType_4> acb38fae-9ef7-40a4-9d98-2f2ad2c7dd8c
   ScriptTypes:
     "":
       {}
@@ -16429,6 +16660,7 @@
     hasSegmentScaleCompensation: false
   RawMode: true
   ForceBasic: true
+  EnableDebugRender: false
   Anchor:
     left: 0.772524
     bottom: 0.505240
@@ -16446,11 +16678,14 @@
   Enabled: true
   UnitType: World
   SortingType: Hierarchy
-  WorldSpaceRect:
+  OffsetUnit: World
+  LayoutRect:
     left: -3.750000
     bottom: -1.050000
     right: 3.750000
     top: 1.050000
+  DebugRenderLayoutRect: false
+  BasisResolution: {x: 1080.000000, y: 1920.000000}
 - !<SceneObject/cb660e9c-fe24-48e6-9d6b-ed7b573ca4cc>
   PrefabRemaps:
     []
@@ -16522,11 +16757,14 @@
   Enabled: true
   UnitType: World
   SortingType: Hierarchy
-  WorldSpaceRect:
+  OffsetUnit: World
+  LayoutRect:
     left: -3.750000
     bottom: -1.050000
     right: 3.750000
     top: 1.050000
+  DebugRenderLayoutRect: false
+  BasisResolution: {x: 1080.000000, y: 1920.000000}
 - !<Text/cc100e9f-dc8a-4697-927f-006d04627156>
   PrefabRemaps:
     []
@@ -16540,17 +16778,21 @@
   ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowDensity: 1.000000
   Text: Text
+  CustomMaterial: !<reference> 00000000-0000-0000-0000-000000000000
   Editable: false
   ShowEditingPreview: true
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableRichText: false
   SizeToFit: false
-  FontSize: 32
-  Font: !<reference> 00000000-0000-0000-0000-000000000000
+  FontSize: 32.000000
+  FontSource: !<reference> 00000000-0000-0000-0000-000000000000
+  PreferredStyle: Regular
   LayoutRect:
     left: -7.500000
     bottom: -2.250000
     right: 7.500000
     top: 2.250000
+  DebugRenderLayoutRect: false
   OverflowVertical: Overflow
   OverflowHorizontal: Overflow
   Fill: !<TextFill>
@@ -16561,7 +16803,7 @@
     TileCount: 5.000000
     TileZone: Rect
     TextureStretch: FitWidth
-  BlendMode: PremultipliedAlpha
+  BlendMode: PremultipliedAlphaAuto
   Outline: !<OutlineSettings>
     Enabled: false
     Fill: !<TextFill>
@@ -16636,17 +16878,21 @@
   ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowDensity: 1.000000
   Text: ""
+  CustomMaterial: !<reference> 00000000-0000-0000-0000-000000000000
   Editable: false
   ShowEditingPreview: true
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableRichText: false
   SizeToFit: false
-  FontSize: 55
-  Font: !<reference> bffbb763-00a8-4695-9422-8bb02f3fdb83
+  FontSize: 55.000000
+  FontSource: !<reference> bffbb763-00a8-4695-9422-8bb02f3fdb83
+  PreferredStyle: Regular
   LayoutRect:
     left: -1.000000
     bottom: -2.250000
     right: 1.000000
     top: 2.250000
+  DebugRenderLayoutRect: false
   OverflowVertical: Overflow
   OverflowHorizontal: Wrap
   Fill: !<TextFill>
@@ -16657,7 +16903,7 @@
     TileCount: 5.000000
     TileZone: Rect
     TextureStretch: FitWidth
-  BlendMode: PremultipliedAlpha
+  BlendMode: PremultipliedAlphaAuto
   Outline: !<OutlineSettings>
     Enabled: false
     Fill: !<TextFill>
@@ -16957,17 +17203,21 @@
   ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowDensity: 1.000000
   Text: Text
+  CustomMaterial: !<reference> 00000000-0000-0000-0000-000000000000
   Editable: false
   ShowEditingPreview: true
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableRichText: false
   SizeToFit: false
-  FontSize: 32
-  Font: !<reference> 00000000-0000-0000-0000-000000000000
+  FontSize: 32.000000
+  FontSource: !<reference> 00000000-0000-0000-0000-000000000000
+  PreferredStyle: Regular
   LayoutRect:
     left: -7.500000
     bottom: -2.250000
     right: 7.500000
     top: 2.250000
+  DebugRenderLayoutRect: false
   OverflowVertical: Overflow
   OverflowHorizontal: Overflow
   Fill: !<TextFill>
@@ -16978,7 +17228,7 @@
     TileCount: 5.000000
     TileZone: Rect
     TextureStretch: FitWidth
-  BlendMode: PremultipliedAlpha
+  BlendMode: PremultipliedAlphaAuto
   Outline: !<OutlineSettings>
     Enabled: false
     Fill: !<TextFill>
@@ -17089,17 +17339,21 @@
   ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowDensity: 1.000000
   Text: "You're all set!"
+  CustomMaterial: !<reference> 00000000-0000-0000-0000-000000000000
   Editable: false
   ShowEditingPreview: true
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableRichText: false
   SizeToFit: false
-  FontSize: 30
-  Font: !<reference> bffbb763-00a8-4695-9422-8bb02f3fdb83
+  FontSize: 30.000000
+  FontSource: !<reference> bffbb763-00a8-4695-9422-8bb02f3fdb83
+  PreferredStyle: Regular
   LayoutRect:
     left: -7.500000
     bottom: -2.250000
     right: 7.500000
     top: 2.250000
+  DebugRenderLayoutRect: false
   OverflowVertical: Overflow
   OverflowHorizontal: Overflow
   Fill: !<TextFill>
@@ -17110,7 +17364,7 @@
     TileCount: 5.000000
     TileZone: Rect
     TextureStretch: FitWidth
-  BlendMode: PremultipliedAlpha
+  BlendMode: PremultipliedAlphaAuto
   Outline: !<OutlineSettings>
     Enabled: false
     Fill: !<TextFill>
@@ -17170,17 +17424,21 @@
   ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowDensity: 1.000000
   Text: ""
+  CustomMaterial: !<reference> 00000000-0000-0000-0000-000000000000
   Editable: false
   ShowEditingPreview: true
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableRichText: false
   SizeToFit: false
-  FontSize: 52
-  Font: !<reference> 9ffb5645-0a59-4e86-ad3e-22bacfb24ebe
+  FontSize: 52.000000
+  FontSource: !<reference> 9ffb5645-0a59-4e86-ad3e-22bacfb24ebe
+  PreferredStyle: Regular
   LayoutRect:
     left: -6.000000
     bottom: -2.250000
     right: 6.000000
     top: 2.250000
+  DebugRenderLayoutRect: false
   OverflowVertical: Overflow
   OverflowHorizontal: Wrap
   Fill: !<TextFill>
@@ -17191,7 +17449,7 @@
     TileCount: 5.000000
     TileZone: Rect
     TextureStretch: FitWidth
-  BlendMode: PremultipliedAlpha
+  BlendMode: PremultipliedAlphaAuto
   Outline: !<OutlineSettings>
     Enabled: false
     Fill: !<TextFill>
@@ -17499,7 +17757,7 @@
     {}
   ScriptInputs:
     "":
-      instantiator: !<MappingBased.AssignableType> b26e2eef-970c-4651-832b-ddf88d1e1ba2
+      instantiator: !<MappingBased.AssignableType_1> b26e2eef-970c-4651-832b-ddf88d1e1ba2
       prefab: !<reference.ObjectPrefab> 48d293d4-d2c0-4b18-8972-9ff947011b0d
       claimOwnership: true
   ScriptTypes:
@@ -17861,6 +18119,7 @@
     hasSegmentScaleCompensation: false
   RawMode: true
   ForceBasic: true
+  EnableDebugRender: false
   Anchor:
     left: 0.271045
     bottom: 0.386296
@@ -17922,6 +18181,7 @@
   PositionTension: 30.000000
   RotationTension: 30.000000
   ForceCompound: false
+  ExcludeFromParentCompounding: false
   Intangible: false
   ShowCollider: false
 - !<Image/dd88ffce-8644-4664-82e8-8b5628fcc59e>
@@ -18144,6 +18404,7 @@
   PositionTension: 30.000000
   RotationTension: 30.000000
   ForceCompound: false
+  ExcludeFromParentCompounding: false
   Intangible: false
   ShowCollider: false
 - !<RenderMeshVisual/e062ec94-bff1-41f8-9b9c-d27cbbc3dfb2>
@@ -18263,7 +18524,7 @@
     {}
   ScriptInputs:
     "":
-      headLockBehaviorInput: !<MappingBased.AssignableType> 4767e9cc-14cf-4b28-92d7-b9efe999fa47
+      headLockBehaviorInput: !<MappingBased.AssignableType_1> 4767e9cc-14cf-4b28-92d7-b9efe999fa47
       tutorialAnimationPlayer: !<reference.AnimationPlayer> aa429e06-e9a6-4a4a-836d-1ddfc760afc9
       root: !<reference.SceneObject> c1d5c1d3-abba-4b9b-9130-41aec272d824
       mainObject: !<reference.SceneObject> 83d42305-04ea-44e9-9515-89ccb77dcdca
@@ -18388,8 +18649,8 @@
     {}
   ScriptInputs:
     "":
-      singlePlayerButton: !<MappingBased.AssignableType> 30c9fa8d-af73-4f08-adba-93f2ccbd4dca
-      multiPlayerButton: !<MappingBased.AssignableType_1> 7d9a590a-17b6-4521-b253-00722fa2f954
+      singlePlayerButton: !<MappingBased.AssignableType_1> 30c9fa8d-af73-4f08-adba-93f2ccbd4dca
+      multiPlayerButton: !<MappingBased.AssignableType_2> 7d9a590a-17b6-4521-b253-00722fa2f954
       startMenuDistanceFromUser: !<float> 150.000000
       singlePlayerType: mocked_online
       enableOnSingleplayerNodes: !<reference.SceneObject[]>
@@ -18455,17 +18716,21 @@
   ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ShadowDensity: 1.000000
   Text: Multiplayer
+  CustomMaterial: !<reference> 00000000-0000-0000-0000-000000000000
   Editable: false
   ShowEditingPreview: true
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableRichText: false
   SizeToFit: false
-  FontSize: 48
-  Font: !<reference> 9ffb5645-0a59-4e86-ad3e-22bacfb24ebe
+  FontSize: 48.000000
+  FontSource: !<reference> 9ffb5645-0a59-4e86-ad3e-22bacfb24ebe
+  PreferredStyle: Regular
   LayoutRect:
     left: -7.500000
     bottom: -2.250000
     right: 7.500000
     top: 2.250000
+  DebugRenderLayoutRect: false
   OverflowVertical: Overflow
   OverflowHorizontal: Overflow
   Fill: !<TextFill>
@@ -18476,7 +18741,7 @@
     TileCount: 5.000000
     TileZone: Rect
     TextureStretch: FitWidth
-  BlendMode: PremultipliedAlpha
+  BlendMode: PremultipliedAlphaAuto
   Outline: !<OutlineSettings>
     Enabled: false
     Fill: !<TextFill>
@@ -18890,6 +19155,7 @@
     hasSegmentScaleCompensation: false
   RawMode: true
   ForceBasic: true
+  EnableDebugRender: false
   Anchor:
     left: 0.103619
     bottom: 0.265707
@@ -19014,6 +19280,7 @@
     hasSegmentScaleCompensation: false
   RawMode: true
   ForceBasic: true
+  EnableDebugRender: false
   Anchor:
     left: 0.606043
     bottom: 0.146003
@@ -19099,6 +19366,7 @@
     hasSegmentScaleCompensation: false
   RawMode: true
   ForceBasic: true
+  EnableDebugRender: false
   Anchor:
     left: 0.434246
     bottom: 0.626049
@@ -19228,6 +19496,7 @@
   PositionTension: 30.000000
   RotationTension: 30.000000
   ForceCompound: false
+  ExcludeFromParentCompounding: false
   Intangible: false
   ShowCollider: false
 - !<RenderMeshVisual/f4f1ad27-85c0-4721-9321-07dee17fcef2>
@@ -19341,11 +19610,14 @@
   Enabled: true
   UnitType: World
   SortingType: Hierarchy
-  WorldSpaceRect:
+  OffsetUnit: World
+  LayoutRect:
     left: -3.750000
     bottom: -1.050000
     right: 3.750000
     top: 1.050000
+  DebugRenderLayoutRect: false
+  BasisResolution: {x: 1080.000000, y: 1920.000000}
 - !<RenderMeshVisual/f968017f-92be-43e5-ae72-3ab06c950b1f>
   PrefabRemaps:
     []
@@ -19655,17 +19927,21 @@
   Text: |
     Tell %P2% to match this position and view direction
 
+  CustomMaterial: !<reference> 00000000-0000-0000-0000-000000000000
   Editable: false
   ShowEditingPreview: true
   TouchHandler: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableRichText: false
   SizeToFit: false
-  FontSize: 48
-  Font: !<reference> bffbb763-00a8-4695-9422-8bb02f3fdb83
+  FontSize: 48.000000
+  FontSource: !<reference> bffbb763-00a8-4695-9422-8bb02f3fdb83
+  PreferredStyle: Regular
   LayoutRect:
     left: -7.500000
     bottom: -2.250000
     right: 7.500000
     top: 2.250000
+  DebugRenderLayoutRect: false
   OverflowVertical: Overflow
   OverflowHorizontal: Wrap
   Fill: !<TextFill>
@@ -19676,7 +19952,7 @@
     TileCount: 5.000000
     TileZone: Rect
     TextureStretch: FitWidth
-  BlendMode: PremultipliedAlpha
+  BlendMode: PremultipliedAlphaAuto
   Outline: !<OutlineSettings>
     Enabled: false
     Fill: !<TextFill>
