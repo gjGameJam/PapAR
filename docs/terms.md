@@ -4,7 +4,7 @@ title: ClaimAR Terms of Service
 
 # ClaimAR Terms of Service
 
-*Last Updated: December 22, 2026*
+*Last Updated: December 25, 2026*
 
 ## The Gist
 
@@ -28,7 +28,7 @@ These Terms of Service ("Terms") describe your rights and responsibilities when 
 
 ## 2. Accepting These Terms
 
-By tapping "I Agree" on the ClaimAR start screen, or by using ClaimAR, you agree to these Terms. Our [Privacy Policy](https://gjgamejam.github.io/PapAR/privacy.html) explains how information is handled when you use ClaimAR.
+By selecting Singleplayer or Multiplayer on the ClaimAR start screen, or by otherwise using ClaimAR, you agree to these Terms. Our [Privacy Policy](https://gjgamejam.github.io/PapAR/privacy.html) explains how information is handled when you use ClaimAR.
 
 You use ClaimAR through Snap's products, so your use of Spectacles, Snap OS, Snapchat, and Connected Lenses is also governed by Snap's own terms and policies, including the [Specs Terms of Service](https://www.snap.com/specs/terms-of-service) or the [Spectacles User Agreement](https://www.snap.com/terms/spectacles) (whichever applies to your device), the [Snap Terms of Service](https://www.snap.com/terms), the [Specs Privacy Policy](https://www.snap.com/privacy/privacy-policy) (Snap's privacy policy, which covers Specs), the [Specs Supplemental Privacy Policy](https://values.snap.com/specs/supplemental-privacy-policy), and the [Snapchat Community Guidelines](https://values.snap.com/policy/policy-community-guidelines). Snap's terms govern Snap's products; these Terms govern only your relationship with us. If these Terms ever conflict with Snap's terms about Snap's products, Snap's terms control.
 
