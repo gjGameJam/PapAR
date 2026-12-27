@@ -26,6 +26,83 @@
 | Lens-side compliance (start screen, demo object, GenAI flag) | ⬜ **Not done, and the submitted SPK doesn't have them.** If the review comes back rejected, these are the likely reasons. Fix them for the next SPK (see §2). |
 | Contacting Spectacles | ⬜ **Next action (2026-12-23):** the developer plans to reach out to the Spectacles team today. See §0.1. |
 
+### 0.0 1.0.1 rejected by QA (reported 2026-12-25)
+
+QA's note: *"There are visual artifacts overlapping the main menu: the word 'Text' in green letters
+appears in the upper-left corner, and a second white menu is visible over the main menu. When the game
+starts, the white Chillah ghost appears. This is an element from the Sync Kit … its elements were not
+removed."* Causes and fixes:
+
+| Artifact | Cause | Fix |
+|---|---|---|
+| Green "Text", upper left | `Full Frame Region/TextOverlay` (the `uiText` debug HUD, green fill, placeholder "Text"). It was only blanked once the game loop started, so it showed over the menu. | ✅ Code: `PlayerVisuals.onAwake` blanks it and keeps its object disabled unless `showHUDText` is on. |
+| "Second white menu" | The 25 minimap tiles + `PlayerArrow`, authored solid white (alpha 1). They're only recolored once the game loop runs. | ✅ Code: `PlayerVisuals.setGameHUDVisible(false)` first in `onAwake`; the first `updateMiniMapNetworked` draw reveals them already colored. |
+| White ghost at game start | SyncKit demo `ColocatedWorld/EnableOnReady/Examples/Components/SyncTransform` (ghost mesh, scale 5), switched on by `SetEnabledOnReady`. | ✅ Lens Studio: the whole `Examples` subtree was deleted (§2.2). |
+
+### 0.0.1 ClaimAR 1.0.2 resubmission (built 2026-12-27)
+
+Every Lens-side item is done and was verified on disk; the preview pass passed in Studio and on the
+developer's Spectacles (2026-12-27). What's left is the export and the portal.
+
+| Item | State |
+|---|---|
+| QA artifacts (the three rows above) | ✅ Code: HUD hidden until the first minimap draw. ✅ Scene: `Examples` deleted, along with every SyncKit demo and the Instantiator. |
+| Onboarding (§2.1) | ✅ `Onboarding.ts`: start-menu info (`InfoText`) and an 8 s game-start notice (`GameStartNotice`) on a top-level `Onboarding` object. Version `1.0.2` is shown and logged. |
+| Scan-walk safety text | ✅ SyncKit `TextValues.ts` patch (§6). |
+| Legal docs | ✅ Hosted on GitHub Pages (§4.1); ToS §2 says acceptance is by selecting Singleplayer/Multiplayer. |
+| GenAI descriptor (§2.3) | ✅ `lensDescriptors: []`; it stayed off after a Lens Studio save. |
+| SPK settings (§2.5) | ✅ `packageId: com.claimar.mylens`, `packageVersion: 1.0.2`. |
+| Release flags / location audit (§2.6, §2.7) | ✅ Re-checked 2026-12-27. |
+| Preview pass | ✅ All solo checks passed. Multiplayer checks (scan text on two devices) are still open, and so is NET-19. |
+| Export + upload | ⬜ **File → Export Lens As… → SPECS spk (Prod Signed)**, the same `signing_key.pem` as 1.0.1. Upload it and wait for **Validated**. |
+| Portal text | ⬜ Paste the release notes and reviewer test notes below. Re-paste the updated ToS (from `docs/terms.md`, or switch to the hosted URLs). The Privacy Policy is unchanged: 1.0.2 stores nothing new, and deleting the demo cube removes an undisclosed position stream. |
+| Submit | ⬜ Same channel and visibility as 1.0.1. |
+
+**Release notes (1.0.2):**
+
+> - The start menu now shows safety guidance, how-to-play instructions, the version number and links
+>   to the Terms of Service and Privacy Policy, and a short safety notice appears when a game starts.
+> - Removed leftover sample content that could appear over the main menu and when a game started.
+> - The minimap and score now appear only once a game begins.
+>
+> Known issues: in multiplayer, a departed player's territory can take a few seconds to clear; after
+> respawning, your color can change if another player took it while you were out.
+
+**Reviewer test notes (1.0.2):**
+
+> ClaimAR is a walking territory game. It needs no account, purchase or network setup.
+>
+> 1. Launch the Lens. The start menu shows safety guidance, how to play, the version and the
+>    Terms/Privacy links above its buttons.
+> 2. Pinch **Singleplayer** to test alone. (Multiplayer needs two or more devices in the same space:
+>    the host scans the room, and the others join and align.) A short safety notice appears when the
+>    game starts.
+> 3. Use a large open area if possible. The game grid is made of 2 m × 2 m cells, and you start
+>    on your own home cell. A minimap and an arrow show your surroundings; your score is in the top
+>    left.
+> 4. To claim territory, walk out of your territory (you leave a trail) and walk back in. The trail
+>    and any area it encloses become yours. Even one cell out and back works, so this can be
+>    tested in a space of about 4 m × 4 m.
+> 5. You're eliminated if you cross your own trail, if another player crosses it, or if you
+>    leave the 80 m × 80 m grid. You respawn after 3 seconds once you stand on open ground (the
+>    screen says "Move to open ground" or "Return to the play area" until then).
+
+**Design decisions and accepted residuals (2026-12-25):**
+- No separate I Agree screen (fewer clicks). Selecting a mode is the acceptance step, which is weaker
+  than a dedicated button but better than browsewrap.
+- An invite joiner skips the start menu, so they see the full notice only at game start. The
+  scan/align screens carry a short "walk slowly and watch your step" line.
+- `PapAR` stays in the Pages URL; renaming the repo would change the URLs everywhere.
+- GitHub Pages serves from branch `MVP2.0Build`: **don't delete or rename that branch** (or move
+  Pages to `main` after merging).
+- The `GameStartNotice` Screen Transform's bottom anchor (-1.25) sits below the screen edge, but the
+  notice showed in full in preview. If the copy ever grows, raise it to about -0.95.
+
+**Deferred past 1.0.2:**
+- The NET-19 two-device grid-alignment test (§2.4). A solo reviewer can't hit it; test it before a public release.
+- QR codes for the legal URLs, and shrinking the 80 m play area (that would also change the ToS §5 wording).
+- Contacting Spectacles (§0.1), after the 1.0.2 result.
+
 ### 0.1 Reaching out to Spectacles (next action)
 
 **Channels:** the Spectacles developer community/Discord, the SPECS developer portal's support or
@@ -126,7 +203,11 @@ way. Once added, they apply to every version and channel of the Lens.
 
 ## 2. Lens-side blockers: fix in Lens Studio before the next SPK
 
-### 2.1 ⬜ Start screen (onboarding + safety + legal links + version). **Highest priority**
+### 2.1 ✅ Start screen (onboarding + safety + legal links + version). **Highest priority**
+
+> **1.0.2 decision (2026-12-25):** no separate I Agree screen. The info goes on SyncKit's start menu, selecting
+> Singleplayer/Multiplayer is the acceptance step (ToS §2 updated), and a notice flashes at game start
+> (`Onboarding.ts`). Shipped in 1.0.2 (§0.0.1). The original plan below is kept for history.
 
 There is currently **no onboarding or safety screen**. The only intro UI is SyncKit's StartMenu
 (Singleplayer/Multiplayer) and its scan tutorial. One start panel should satisfy four requirements
@@ -160,7 +241,7 @@ at once:
     so update the Privacy Policy ("On-device information") if you add it. Showing the screen on
     every launch is simpler and needs no policy change.
 
-### 2.2 ⬜ Delete the live SyncKit demo object
+### 2.2 ✅ Delete the live SyncKit demo object (done 2026-12-27: `Examples` deleted, and the Instantiator and every demo went with it)
 
 - `ColocatedWorld [CONFIGURE_ME] / EnableOnReady / Examples / Components / SyncTransform` is
   **enabled**, and so are its parents.
@@ -178,7 +259,7 @@ at once:
   `Instantiator` component.
 - **Don't delete `EnableOnReady` itself** until you've checked that it has no game children.
 
-### 2.3 ⬜ Remove the false "Generative AI" descriptor
+### 2.3 ✅ Remove the false "Generative AI" descriptor (done 2026-12-27)
 
 - `soloPapAR.esproj` → `metaInfo.lensDescriptors: - GEN_AI_ICON`. ClaimAR uses no generative AI.
 - Remove it in Project Settings (or delete the list entry so it reads `lensDescriptors: []`), then
@@ -205,7 +286,7 @@ at once:
 - The ToS §5 safety text was deliberately worded to hold either way ("centered on a starting point
   that is set when the game starts … look at where the grid actually appears").
 
-### 2.5 ⚠️ Confirm SPK settings are saved in the project file
+### 2.5 ✅ Confirm SPK settings are saved in the project file (2026-12-27: `com.claimar.mylens`, `1.0.2`)
 
 - `soloPapAR.esproj` still shows `packageId: ""` and `packageVersion: ""` (checked 2026-12-22),
   even though the SPK was exported.
@@ -304,7 +385,7 @@ GitHub Pages renders it.
 
 These are already written into both documents and into the start-screen copy.
 
-### 4.1 ⬜ Publish them (portal: done by pasting the text on 2026-12-23; hosting still needed for the in-Lens links)
+### 4.1 ✅ Publish them (pasted into the portal 2026-12-23; hosted on GitHub Pages from `MVP2.0Build` `/docs` since 2026-12-25)
 1. Commit and push `docs/` on the working branch (`MVP2.0Build`), or on `main`.
 2. GitHub → `gjGameJam/PapAR` → Settings → Pages → *Deploy from a branch* → the branch above,
    folder `/docs`. The repo is **public**, so the free tier works.
@@ -400,6 +481,9 @@ accuracy), then bump "Last Updated".
     - stub `getLobbyState`, `setLobbyState` and `getSafeSnapchatUser` on `MockMultiplayerSession`;
     - both are marked `// PapAR patch`.
   - `Core/StorageProperty.ts` `matArrayCompare`: `a[i] as any` cast, with no behavior change.
+  - `Mapping/src/Texts/TextValues.ts` (ClaimAR 1.0.2): safety wording on the host scan tutorial and the
+    scan/align hints. Existing strings were **edited, not added**, because the scan-failed notification has exactly 4 hint
+    slots. `MAPPING_HINTS_P2[0]` also becomes the joiner's tutorial text (`EntryPointMain`).
   - **Don't re-import or "update" SyncKit** without re-applying these. Migrating to SyncKit 4.0
     (`SyncKit.lspkg`) is a separate project: the scene wiring and the game's use of SyncKit
     internals would break.

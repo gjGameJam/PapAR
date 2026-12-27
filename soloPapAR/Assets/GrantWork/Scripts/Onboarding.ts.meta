@@ -1,0 +1,59 @@
+- !<AssetImportMetadata/c9ce821d-eb95-4939-a2d1-304d2c3c364e>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 53db94de-849d-4e0f-a5b2-83a81dcb053f
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 53db94de-849d-4e0f-a5b2-83a81dcb053f
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 8c18617e-9a9f-48a4-8dd2-ea633bd5143e
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/8c18617e-9a9f-48a4-8dd2-ea633bd5143e>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 8ac8f219-794a-4362-82c1-4ae4ba93968f
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    gameStartNotice: false
+    menuInfoText: false
+    menuTextHeight: false
+    menuTextWidth: false
+    noticeSeconds: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - menuInfoText: !<reference.Text> 00000000-0000-0000-0000-000000000000
+      gameStartNotice: !<reference.Text> 00000000-0000-0000-0000-000000000000
+      menuTextWidth: !<float> 72.000000
+      menuTextHeight: !<float> 26.000000
+      noticeSeconds: !<float> 8.000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - "// @input Component.Text menuInfoText {\"hint\":\"World-space Text under 'StartMenu [CUSTOMIZE_ME]', above the mode buttons\"}"
+    - '// @input Component.Text gameStartNotice {"hint":"Screen-space Text for the game-start notice (e.g. a copy of RespawnCountdownText, placed low on screen)"}'
+    - '// @input float menuTextWidth = "72.0" {"hint":"Width in cm of the menu info text area"}'
+    - '// @input float menuTextHeight = "26.0" {"hint":"Height in cm of the menu info text area"}'
+    - '// @input float noticeSeconds = "8.0" {"hint":"Seconds the game-start notice stays up"}'

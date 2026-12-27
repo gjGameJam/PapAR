@@ -355,7 +355,23 @@ export class PlayerVisuals extends BaseScriptComponent {
 
     onAwake(){
         this.createEvent("UpdateEvent").bind(this.onUpdate.bind(this));
-        this.alignMiniMapCells();
+        // Hide the in-game HUD until the first minimap draw (updateMiniMapNetworked shows it, so
+        // the tiles appear already colored). Before that the start screen / menu / mapping UI is
+        // up, and the minimap tiles + arrow are their authored solid white and the debug HUD shows
+        // its placeholder "Text": QA rejected 1.0.1 for exactly that overlapping the menu. Runs
+        // FIRST and guarded, so no later setup failure can skip it; layout math and anchor writes
+        // below work the same on disabled objects.
+        try {
+            if (this.uiText) this.uiText.text = "";
+            this.setGameHUDVisible(false);
+        } catch (e) {
+            print("PlayerVisuals: HUD hide failed: " + e);
+        }
+        try {
+            this.alignMiniMapCells();
+        } catch (e) {
+            print("PlayerVisuals: minimap alignment failed: " + e);
+        }
         this.hideRespawnCountdown();
         // Guarded: display-only setup must not be able to abort onAwake.
         try {
@@ -364,6 +380,20 @@ export class PlayerVisuals extends BaseScriptComponent {
         } catch (e) {
             print("PlayerVisuals: leaderboard setup failed: " + e);
         }
+    }
+
+    private gameHUDVisible = true; // authored state; onAwake hides it
+
+    // Shows or hides the in-game HUD: the 25 minimap tiles, the player arrow and the debug HUD
+    // text (only ever shown when showHUDText is on). Stake dots, leaderboard rows and the respawn
+    // countdown manage their own visibility and are only enabled by the running game loop.
+    setGameHUDVisible(visible: boolean): void {
+        this.gameHUDVisible = visible;
+        for (const img of this.miniMapCells) {
+            if (img) img.getSceneObject().enabled = visible;
+        }
+        if (this.playerArrow) this.playerArrow.getSceneObject().enabled = visible;
+        if (this.uiText) this.uiText.getSceneObject().enabled = visible && this.showHUDText;
     }
 
     // FEAT-2: builds the leaderboard once. Per row it styles the score Text and creates the
@@ -904,6 +934,9 @@ export class PlayerVisuals extends BaseScriptComponent {
     
     //renders the 5x5 minimap from networked cloud data; called every 0.1s tick by LocationTracker
     updateMiniMapNetworked(cells: (vec2 | null)[], getPlayerVisualID: (id: number) => number): void {
+        // First draw of the game: reveal the HUD hidden since onAwake. The colors below are
+        // written in this same frame, so the tiles never render in their authored solid white.
+        if (!this.gameHUDVisible) this.setGameHUDVisible(true);
         for (let i = 0; i < 25; i++) {
             const cell = cells[i];
             // Background square: claim color if claimed, white if unclaimed, gray if OOB. Stake is

@@ -12,9 +12,10 @@ export const UNSUCCESS_NOTIFICATION_TITLE_P2 = "Couldn’t successfully align yo
 
 export const UNSUCCESS_NOTIFICATION_TITLE_CUSTOM_LANDMARK = "Couldn’t successfully find the location"
 
+// PapAR patch (ClaimAR 1.0.2): safety line on the host's scan tutorial.
 export const TUTORIAL_P1: ITitledText = {
   title: "Walk around and look around to scan your area",
-  text: "Improve the quality of your map by moving laterally and viewing the same objects from different angles."
+  text: "Walk slowly and watch your step. Improve your map by moving sideways and viewing the same objects from different angles."
 }
 export const TUTORIAL_P2: ITitledText = {
   title: "Align your spaces",
@@ -51,19 +52,24 @@ export const MAPPING_HINTS_P1: ITitledText[] = [
     text: "Good lighting makes details visible."
   },
   {
-    title: "Move steadily",
-    text: "Lateral movements improve quality and help avoid missing details."
+    // PapAR patch (ClaimAR 1.0.2): safety wording. Replace, don't add: the scan-failed notification
+    // has exactly 4 hint slots (MappingUnsuccessfulNotification indexes them 1:1).
+    title: "Move steadily and safely",
+    text: "Walk slowly and watch your surroundings. Sideways movements improve quality."
   }
 ]
 
 export const MAPPING_HINTS_P2: ITitledText[] = [
   {
+    // PapAR patch (ClaimAR 1.0.2): safety line. EntryPointMain copies this text into TUTORIAL_P2,
+    // so it is also the joiner's tutorial text.
     title: "Align your spaces",
-    text: "Match %P1%’s starting position as close as possible to align your spaces"
+    text: "Match %P1%’s starting position as close as possible to align your spaces. Walk slowly and watch your step."
   },
   {
-    title: "Move steadily",
-    text: "Lateral movements improve quality and help avoid missing details."
+    // PapAR patch (ClaimAR 1.0.2): safety wording (replace, don't add; see MAPPING_HINTS_P1).
+    title: "Move steadily and safely",
+    text: "Walk slowly and watch your surroundings. Sideways movements improve quality."
   },
   {
     title: "Ensure environment details haven't changed",
