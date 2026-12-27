@@ -19,12 +19,12 @@
 |---|---|
 | Lens Studio | Upgraded in place to **5.25.0** (`studioVersion` in the esproj). The old project is backed up at `BackUp/5.15.4.26022322.zip`. |
 | Compile errors after upgrade | ✅ Fixed. SyncKit was **unpacked into `Assets/SpectaclesSyncKit.lspkg/`** and patched (see §6). |
-| SPK build + upload | ✅ 1.0.1 exported and uploaded 2026-12-23. ⬜ **1.0.2 export and upload pending** (§0.0.1). |
-| Portal submission | 1.0.1 submitted 2026-12-23 and **rejected by QA** (reported 2026-12-25, §0.0). ⬜ 1.0.2 portal text and submission pending (§0.0.1). |
+| SPK build + upload | ✅ 1.0.1 exported and uploaded 2026-12-23. ✅ The 1.0.2 changes were exported and uploaded as **build 1.0.3** on 2026-12-27; the portal refused 1.0.2 as not higher than its highest build (§0.0.1). |
+| Portal submission | 1.0.1 submitted 2026-12-23 and **rejected by QA** (reported 2026-12-25, §0.0). ✅ **1.0.3 submitted for review 2026-12-27.** ⬜ Awaiting the result; see §0.0.2 for what to do either way. |
 | Store preview images | ✅ Three 1080×1440 (3:4) PNGs made (see §3.2). |
-| Terms of Service + Privacy Policy | ✅ Written and reviewed in 3 critic rounds. ✅ Pasted into the portal as text (2026-12-23). ✅ Committed and **hosted on GitHub Pages** since 2026-12-25 (§4.1). ToS updated 2026-12-25 (§2: acceptance by mode selection) and 2026-12-27 (§5: the respawn wait); ⬜ re-paste it into the portal with 1.0.2. |
-| Lens-side compliance (start screen, demo object, GenAI flag, version) | ✅ **Done in 1.0.2** (committed `f0b6086a`, 2026-12-27); solo preview passed in Studio and on device (§0.0.1, §2). |
-| Contacting Spectacles | ⬜ Deferred until the 1.0.2 review result (§0.1). |
+| Terms of Service + Privacy Policy | ✅ Written and reviewed in 3 critic rounds. ✅ Pasted into the portal as text (2026-12-23). ✅ Committed and **hosted on GitHub Pages** since 2026-12-25 (§4.1). ToS updated 2026-12-25 (§2: acceptance by mode selection) and 2026-12-27 (§5: the respawn wait); submitted with 1.0.3 (re-pasted or switched to the hosted URLs). |
+| Lens-side compliance (start screen, demo object, GenAI flag, version) | ✅ **Done in 1.0.2** (committed `f0b6086a`, 2026-12-27), shipped as build 1.0.3; solo preview passed in Studio and on device (§0.0.1, §2). |
+| Contacting Spectacles | ⬜ Deferred until the 1.0.3 review result (§0.1). |
 
 ### 0.0 1.0.1 rejected by QA (reported 2026-12-25)
 
@@ -39,24 +39,30 @@ removed."* Causes and fixes:
 | "Second white menu" | The 25 minimap tiles + `PlayerArrow`, authored solid white (alpha 1). They're only recolored once the game loop runs. | ✅ Code: `PlayerVisuals.setGameHUDVisible(false)` first in `onAwake`; the first `updateMiniMapNetworked` draw reveals them already colored. |
 | White ghost at game start | SyncKit demo `ColocatedWorld/EnableOnReady/Examples/Components/SyncTransform` (ghost mesh, scale 5), switched on by `SetEnabledOnReady`. | ✅ Lens Studio: the whole `Examples` subtree was deleted (§2.2). |
 
-### 0.0.1 ClaimAR 1.0.2 resubmission (built 2026-12-27)
+### 0.0.1 ClaimAR 1.0.2 resubmission, uploaded as build 1.0.3 (submitted 2026-12-27)
 
 Every Lens-side item is done and was verified on disk; the preview pass passed in Studio and on the
-developer's Spectacles (2026-12-27). What's left is the export and the portal.
+developer's Spectacles (2026-12-27). The work below is called "1.0.2" throughout. At upload the portal
+said *"The SPK version must be higher than the highest uploaded SPK version"*: it already held a build
+at 1.0.2 (an earlier upload try). The exported 1.0.2 SPK itself checked out (manifest
+`pkg_build_version 1.0.2`, `debug false`, `com.claimar.mylens`, no location permissions). The version was
+bumped to **1.0.3** (esproj `packageVersion` and `Onboarding.LENS_VERSION`, no other change), re-exported
+(manifest verified `1.0.3`) and submitted. **Lesson:** check the portal's Builds list before exporting,
+and bump past the highest version listed there.
 
 | Item | State |
 |---|---|
 | QA artifacts (the three rows above) | ✅ Code: HUD hidden until the first minimap draw. ✅ Scene: `Examples` deleted, along with every SyncKit demo and the Instantiator. |
-| Onboarding (§2.1) | ✅ `Onboarding.ts`: start-menu info (`InfoText`) and an 8 s game-start notice (`GameStartNotice`) on a top-level `Onboarding` object. Version `1.0.2` is shown and logged. |
+| Onboarding (§2.1) | ✅ `Onboarding.ts`: start-menu info (`InfoText`) and an 8 s game-start notice (`GameStartNotice`) on a top-level `Onboarding` object. Version `1.0.3` is shown and logged (was 1.0.2). |
 | Scan-walk safety text | ✅ SyncKit `TextValues.ts` patch (§6). |
 | Legal docs | ✅ Hosted on GitHub Pages (§4.1); ToS §2 says acceptance is by selecting Singleplayer/Multiplayer. |
 | GenAI descriptor (§2.3) | ✅ `lensDescriptors: []`; it stayed off after a Lens Studio save. |
-| SPK settings (§2.5) | ✅ `packageId: com.claimar.mylens`, `packageVersion: 1.0.2`. |
+| SPK settings (§2.5) | ✅ `packageId: com.claimar.mylens`, `packageVersion: 1.0.3`. |
 | Release flags / location audit (§2.6, §2.7) | ✅ Re-checked 2026-12-27. |
 | Preview pass | ✅ All solo checks passed. Multiplayer checks (scan text on two devices) are still open, and so is NET-19. |
-| Export + upload | ⬜ **File → Export Lens As… → SPECS spk (Prod Signed)**, the same `signing_key.pem` as 1.0.1. Upload it and wait for **Validated**. |
-| Portal text | ⬜ Paste the release notes and reviewer test notes below. Re-paste the updated ToS (from `docs/terms.md`, or switch to the hosted URLs). The Privacy Policy is unchanged: 1.0.2 stores nothing new, and deleting the demo cube removes an undisclosed position stream. |
-| Submit | ⬜ Same channel and visibility as 1.0.1. |
+| Export + upload | ✅ Prod Signed SPK, the same `signing_key.pem` as 1.0.1, exported and uploaded as 1.0.3 (2026-12-27). |
+| Portal text | ✅ Submitted with 1.0.3. Paste the release notes and reviewer test notes below. Re-paste the updated ToS (from `docs/terms.md`, or switch to the hosted URLs). The Privacy Policy is unchanged: 1.0.2 stores nothing new, and deleting the demo cube removes an undisclosed position stream. |
+| Submit | ✅ Submitted for review 2026-12-27 (same channel and visibility as 1.0.1). |
 
 **Release notes (1.0.2):**
 
@@ -98,10 +104,40 @@ developer's Spectacles (2026-12-27). What's left is the export and the portal.
 - The `GameStartNotice` Screen Transform's bottom anchor (-1.25) sits below the screen edge, but the
   notice showed in full in preview. If the copy ever grows, raise it to about -0.95.
 
-**Deferred past 1.0.2:**
+**Deferred past 1.0.3:**
 - The NET-19 two-device grid-alignment test (§2.4). A solo reviewer can't hit it; test it before a public release.
 - QR codes for the legal URLs, and shrinking the 80 m play area (that would also change the ToS §5 wording).
-- Contacting Spectacles (§0.1), after the 1.0.2 result.
+- Contacting Spectacles (§0.1), after the 1.0.3 result.
+
+### 0.0.2 Next steps after the 1.0.3 result (start here in a new session)
+
+**Where it stands:** 1.0.3 (the 1.0.2 work) was submitted 2026-12-27 and is in review. The code is on
+`MVP2.0Build`. The next upload must be **1.0.4 or higher**, signed with the same `signing_key.pem`.
+
+**If 1.0.3 is rejected (fix it):**
+1. Record QA's exact wording and the date in a new §0.0.3, the way §0.0 records 1.0.1's rejection.
+2. Map each finding to a cause before changing anything (scene objects: use `Scene.scene` on disk;
+   code: CLAUDE.md). Check the regression risks first: QA flagged menu overlap last time, so look at
+   `InfoText` and `GameStartNotice` (`Onboarding.ts`) and the HUD hiding (`PlayerVisuals.setGameHUDVisible`).
+3. A generic "violates our Guidelines" rejection gives no cause: then contact Spectacles (§0.1) and
+   work down the residual list in CLAUDE.md → Lens Publication (play-area size, the I Agree screen,
+   the NET-19 two-device test).
+4. Fix, run the preview pass (solo in Studio + on device), bump to **1.0.4** in both the esproj and
+   `Onboarding.LENS_VERSION`, export Prod Signed, upload, update the notes in §0.0.1, submit.
+
+**If 1.0.3 passes (demo video or improvements):**
+1. Record the approval date here, then decide public vs beta (§3.4).
+2. **Demo video:** capture on Spectacles (the Spectacles app's capture, or the device's own recording)
+   with two or more players for the full loop: claim, cut a trail, respawn. Show the start-menu safety
+   copy, and film in a safe, open space. The listing's preview images (§3.2) can be refreshed from it.
+3. **Improvements, in rough priority:**
+   - Run the NET-19 two-device grid-alignment test (§2.4) before any public release.
+   - Verify the local-cubes refactor on several devices (KNOWN_ISSUES TD-16).
+   - Consider shrinking the 80 m play area (also changes ToS §5 and the start-menu copy).
+   - QR codes for the legal URLs on the start menu.
+   - The KNOWN_ISSUES register (NET-5 kill-ghosts, NET-2 null display name, TD-9/TD-17 cleanup) and
+     the stretch features (kill feed, FEAT-3).
+   - Every release: bump the version, keep `docs/privacy.md` in step with any data change (§4.4).
 
 ### 0.1 Reaching out to Spectacles (deferred until the 1.0.2 result)
 
@@ -112,7 +148,7 @@ publishing key. Use whichever the developer already talks to.
 **What to tell them:**
 - ClaimAR, lens page `https://developers.specs.com/lenses/apps/bec0c73b-8e8b-4b92-86fc-b75bb56fbb4f`,
   1.0.1 submitted for a **beta** release on 2026-12-23 and rejected by QA (SyncKit leftovers over the
-  menu); 1.0.2 fixes that and adds start-menu safety/legal info.
+  menu); 1.0.3 fixes that and adds start-menu safety/legal info.
 - Built in **Lens Studio 5.25** and targets **Spectacles (2024)**. The 2024 hardware was only
   documented up to 5.15.4, so ask them to confirm a 5.25 build is fine on 2024 devices.
 - The ToS and Privacy Policy were pasted into the portal as text and are also hosted at
@@ -122,7 +158,7 @@ publishing key. Use whichever the developer already talks to.
 
 **What to ask them:**
 1. What is the expected review time for a beta, and where will the result show up?
-2. 1.0.2 shows the ToS/PP URLs on the start menu and treats selecting a mode as acceptance (no
+2. 1.0.3 shows the ToS/PP URLs on the start menu and treats selecting a mode as acceptance (no
    separate "I Agree" button). Is that sufficient for Developer Terms §4(b) ("conspicuously linked
    from the Application")?
 3. Is the 5.25 build OK on Spectacles 2024?
@@ -133,8 +169,8 @@ publishing key. Use whichever the developer already talks to.
 the Build Version (and `Onboarding.LENS_VERSION`) and use the **same** `signing_key.pem` (§3.1).
 
 **Draft message (edit freely):**
-> Hi, I resubmitted **ClaimAR** (1.0.2) for a beta release (lens page linked below). It's a colocated
-> multiplayer territory game built in Lens Studio 5.25 for Spectacles (2024). 1.0.2 removes the
+> Hi, I resubmitted **ClaimAR** (1.0.3) for a beta release (lens page linked below). It's a colocated
+> multiplayer territory game built in Lens Studio 5.25 for Spectacles (2024). 1.0.3 removes the
 > SyncKit sample content QA flagged in 1.0.1 and adds safety guidance and Terms/Privacy links on the
 > start menu (selecting a mode is the acceptance step). A few questions: what's the typical review
 > time for a beta? Is the start-menu link + mode-selection acceptance enough for the legal-docs
@@ -505,19 +541,19 @@ accuracy), then bump "Last Updated".
 
 ## 7. Final pre-submit checklist (copy into the release notes PR)
 
-State for **1.0.2** (2026-12-27):
+State for **1.0.2, shipped as build 1.0.3** (2026-12-27):
 
 - [x] §2.1 Start screen: legal URLs and acceptance copy on the start menu, game-start notice, safety copy, version shown and logged, how-to-play text; no Snap trademarks in Lens text (1.0.2; QR codes deferred)
 - [x] §2.2 `EnableOnReady/Examples` and every template leftover deleted, including the Instantiator (2026-12-27)
 - [x] §2.3 `GEN_AI_ICON` removed from `lensDescriptors` (2026-12-27)
 - [ ] §2.4 Grid-origin test on two devices (fix NET-19 if confirmed), deferred past 1.0.2
-- [x] §2.5 Package ID / Build Version saved in the esproj: `com.claimar.mylens`, `1.0.2` (2026-12-27)
+- [x] §2.5 Package ID / Build Version saved in the esproj: `com.claimar.mylens`, `1.0.3` (2026-12-27; 1.0.2 was already taken on the portal)
 - [x] §2.6 Location audit re-run and clean (2026-12-27)
 - [x] §2.7 `showLogs` / `showHUDText` off (2026-12-27)
 - [x] §1 Lens runs on the developer's Spectacles 2024 when built with 5.25 (solo preview passed on device, 2026-12-27)
-- [ ] §3.1 Prod Signed SPK uploaded and **Validated**; `signing_key.pem` backed up privately
+- [x] §3.1 Prod Signed SPK 1.0.3 uploaded and submitted (2026-12-27); keep `signing_key.pem` backed up privately
 - [x] §4.1 `docs/` pushed, GitHub Pages enabled, both URLs open in a browser (2026-12-25)
 - [x] §4.4 Every claim in the docs still true for this build (audited 2026-12-27); "Last Updated" set (ToS 2026-12-27, Privacy 2026-12-22, no data change since)
 - [x] §3.2 Listing: ≥2 preview images, description, tags, category, content rating (done for 1.0.1)
-- [ ] §3.3 Release notes, reviewer test notes (§0.0.1), updated ToS re-pasted or URLs entered and processed
-- [ ] §3.4 Channel/visibility chosen → Submit for Review
+- [x] §3.3 Release notes, reviewer test notes (§0.0.1), updated ToS re-pasted or URLs entered (submitted 2026-12-27)
+- [x] §3.4 Channel/visibility chosen → Submitted for review 2026-12-27 (1.0.3)

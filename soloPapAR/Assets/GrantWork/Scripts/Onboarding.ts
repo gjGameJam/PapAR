@@ -2,7 +2,7 @@ import {SessionController} from "SpectaclesSyncKit.lspkg/Core/SessionController"
 
 // Keep equal to the SPK Build Version (Project Settings > Platform Settings > SPK Settings).
 // Bump both together on every upload (RELEASE.md §3.1).
-export const LENS_VERSION = "1.0.2"
+export const LENS_VERSION = "1.0.3"
 
 // Must match the hosted docs and the URLs written inside docs/terms.md + docs/privacy.md (RELEASE.md §4).
 export const TERMS_URL = "gjgamejam.github.io/PapAR/terms.html"
