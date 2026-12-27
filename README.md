@@ -1,404 +1,216 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./_README-ref/spectacles-logo-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="/_README-ref/spectacles-logo-light.svg">
-  <img alt="Spectacles Logo" src="path/to/light-mode-image.png" width="300">
-</picture>
+# ClaimAR
 
+**ClaimAR** is a walking territory game for AR glasses. A grid of 2 m × 2 m cells is laid over the real
+world. You claim ground by walking out of your territory and back in, and the loop you walk becomes
+yours. Play alone, or with friends in the same space, each in your own color.
 
-<img src="./_README-ref/spectacles-2024-hero.png" alt="spectacles-2024-hero" width="900" style="border-radius: 15px; margin-bottom: 10px;" />
+It's built in **Lens Studio 5.25** with **TypeScript** and published on the SPECS developer portal.
+The project lives in [`soloPapAR/`](./soloPapAR) (the folder keeps the game's old working name).
 
-# Spectacles Sample Projects
+> ⚠️ **Play safely.** You play ClaimAR on foot, in a real place. Only play in a large, open, flat area
+> clear of obstacles, traffic and water. The grid reaches about 40 m in every direction from where the
+> game starts. **Walk, don't run**, and remember that the edge of the grid is a game rule, not a
+> safety boundary. See the [Terms of Service](https://gjgamejam.github.io/PapAR/terms.html), §5.
 
-This repository contains sample projects for [Spectacles (2024)](https://developers.snap.com/spectacles/get-started/introduction). Spectacles Lenses and experiences are powered by SnapOS, utilizing [Lens Studio](https://developers.snap.com/lens-studio/overview/getting-started/lens-studio-overview) as the authoring tool.
+---
 
-Interested in joining the Spectacles Developer Program? [Apply here](https://www.spectacles.com/lens-studio).
+## Starting a game
 
-For guidance on building for Spectacles, refer to this [tutorial](https://developers.snap.com/spectacles/get-started/start-buiding/build-your-first-spectacles-lens-tutorial).
+1. Launch the Lens. The start menu shows safety guidance, how to play, the version and links to
+   the Terms of Service and Privacy Policy.
+2. Pinch **Singleplayer** to play alone, or **Multiplayer** to play with others. Selecting either one
+   means you accept the Terms and Privacy Policy.
+   - **Multiplayer:** one player (the host) scans the room. Everyone else joins and aligns their
+     view with the host's starting position, so all players share one grid in the same physical
+     space.
+3. A short safety notice appears, and the game starts where you stand: that cell is your **home**.
 
-New to spatial experiences? Explore our [Introduction to Spatial Design](https://developers.snap.com/spectacles/best-practices/design-for-spectacles/introduction-to-spatial-design).
+## What you see
 
-## Prerequisites
+- **The world:** cubes mark claimed cells. A fainter, see-through cube with a thin pillar marks a cell
+  on someone's trail.
+- **Minimap** (5 × 5 cells around you): each square shows who claims that cell, and a small dot on a
+  square means someone's trail is on it. The arrow is you, pointing where you're facing.
+- **Scoreboard** (top left): a colored square and a score for each of the top three players. Your own
+  row has a white outline, and it appears even when you aren't in the top three. Every claimed cell is
+  worth **10 points**.
 
-> **Large Files Storage:**
-> Many of these projects uses Git Large Files Support (LFS). Downloading a zip file using the green button on GitHub **will not work**. You must clone the project with a version of git that has LFS.
-> You can download Git LFS [here](https://git-lfs.github.com/).
-> Some developers experienced a "Long Path Error" in the process of cloning. You can see the resolution [here](https://www.reddit.com/r/Spectacles/comments/1hry5wj/comment/m54ij8l/?context=3).
+---
 
-#### Install Git LFS
+## How to play
 
-```sh
-# Install Git LFS
-git lfs install
+### Legend
 
-# Clone the repository with LFS support
-git clone https://github.com/your-repo/sample-projects.git
+The diagrams below use these symbols. Colors match players 1 and 2 in the game.
+
+| Symbol | Meaning |
+|:---:|---|
+| ⬜ | Open ground (unclaimed) |
+| 🟩 | **Your** territory (claimed cells) |
+| 🟨 | **Your** trail (cells you've walked through outside your territory) |
+| 🟦 | A **rival's** territory |
+| 🟧 | A **rival's** trail |
+| 🙂 | You |
+| 😈 | A rival |
+| ⬛ | Outside the grid |
+
+Up to five players get their own colors: green/yellow, blue/orange, dark red/magenta, purple/lavender,
+and olive. A sixth player shares a color with someone.
+
+### 1. Claim land by walking a loop
+
+You start on a single home cell. Walk out of your territory and you leave a trail behind you.
 
 ```
+⬜⬜⬜⬜⬜
+⬜⬜⬜⬜⬜
+⬜⬜⬜⬜⬜
+⬜🙂⬜⬜⬜     ← you start on your home cell (🟩 under you)
+```
 
-> **API Keys:**
-> If some project take advantage of the Open AI API, You must provide your own OpenAI API key to use the functionalities provided by the project.
+Every cell you walk through outside your territory becomes part of your trail. Here you walked up,
+right and back down:
 
-To update your Spectacles device and mobile app, please refer to this [guide](https://support.spectacles.com/hc/en-us/articles/30214953982740-Updating).
+```
+⬜⬜⬜⬜⬜
+⬜🟨🟨🟨⬜
+⬜🟨⬜🟨⬜
+⬜🟩🙂🟨⬜     ← you're on the last trail cell, one step from home
+```
 
-You can download the latest version of Lens Studio from [here](https://ar.snap.com/download?lang=en-US).
+Step back into your territory. Your trail, and everything it encloses, becomes yours.
 
-Lens Studio's Experimental APIs checkbox must be enabled in some of the projects in order to access certain features, for example "Camera Access". Please see Experimental APIs for more details [here](https://developers.snap.com/spectacles/about-spectacles-features/apis/experimental-apis).
+```
+⬜⬜⬜⬜⬜
+⬜🟩🟩🟩⬜
+⬜🟩🟩🟩⬜     ← the middle cell was enclosed, so it's yours too
+⬜🙂🟩🟩⬜
+```
 
-Extended Permissions mode on device must be enabled in some of the projects to access certain features. Please see Extended Permissions for more details [here](https://developers.snap.com/spectacles/permission-privacy/extended-permissions).
+Bigger loops claim more ground. Even one step out and back works: that one cell becomes yours.
 
-# Content
+### 2. Your trail is your weak spot
 
-<table>
-  <tr>
-    <td align="center" valign="top" width="33%" style="padding-top: 20px;" >
-      <a href="#">
-        <img src="./AI Assistant/README-ref/sample-list-ai-assistant-rounded-edges.gif" alt="ai-assistant" width="250px" />
-      </a>
-      <h3>AI Assistant</h3>
-      <p>
-       <a href="https://developers.snap.com/spectacles/about-spectacles-features/apis/experimental-apis?">
-  <img src="https://img.shields.io/badge/Experimental%20API-Light%20Gray?color=D3D3D3" />
-</a>
-<a href="https://developers.snap.com/spectacles/spectacles-frameworks/spectacles-interaction-kit/features/overview?">
-  <img src="https://img.shields.io/badge/SIK-Light%20Gray?color=D3D3D3" />
-</a>
-<a href="https://platform.openai.com/docs/guides/text-to-speech?">
-  <img src="https://img.shields.io/badge/Text%20To%20Speech-Light%20Gray?color=D3D3D3" />
-</a>
-<a href="https://platform.openai.com/docs/guides/speech-to-text?">
-  <img src="https://img.shields.io/badge/Speech%20To%20Text-Light%20Gray?color=D3D3D3" />
-</a>
-<a href="https://developers.snap.com/spectacles/about-spectacles-features/apis/camera-module?">
-  <img src="https://img.shields.io/badge/Camera%20Access-Light%20Gray?color=D3D3D3" />
-</a>
-<a href="https://developers.snap.com/spectacles/about-spectacles-features/compatability-list">
-  <img src="https://img.shields.io/badge/AI%20Vision-Light%20Gray?color=D3D3D3" />
-</a>
-<a href="https://platform.openai.com/docs/guides/text-generation?">
-  <img src="https://img.shields.io/badge/LLM-Light%20Gray?color=D3D3D3" />
-</a>
-<a href="https://platform.openai.com/docs/guides/vision?">
-  <img src="https://img.shields.io/badge/Vision-Light%20Gray?color=D3D3D3" />
-</a>
-<a href="https://developers.snap.com/spectacles/about-spectacles-features/apis/fetch?">
-  <img src="https://img.shields.io/badge/Fetch-Light%20Gray?color=D3D3D3" />
-</a>
-      </p>
-      <p>AI-powered vision assistant using Spectacles ML APIs.</p>
-    </td>
- <td align="center" valign="top" width="33%" style="padding-top: 20px;" >
-      <a href="#">
-        <img src="./Air Hockey/README-ref/sample-list-air-hockey-rounded-edges.gif" alt="air-hockey" width="250px" />
-      </a>
-      <h3>Air Hockey</h3>
-      <p>
-<a href="https://developers.snap.com/spectacles/spectacles-frameworks/spectacles-interaction-kit/features/overview?">
-  <img src="https://img.shields.io/badge/SIK-Light%20Gray?color=D3D3D3" />
-</a>
-<a href="https://developers.snap.com/spectacles/about-spectacles-features/connected-lenses/overview?">
-  <img src="https://img.shields.io/badge/Networking-Light%20Gray?color=D3D3D3" />
-</a>
-<a href="https://developers.snap.com/spectacles/about-spectacles-features/connected-lenses/overview?">
-  <img src="https://img.shields.io/badge/Connected%20Lenses-Light%20Gray?color=D3D3D3" />
-</a>
-<a href="https://developers.snap.com/spectacles/spectacles-frameworks/spectacles-interaction-kit/features/overview?">
-  <img src="https://img.shields.io/badge/Sync%20Kit-Light%20Gray?color=D3D3D3" />
-</a>
-<a href="https://developers.snap.com/lens-studio/features/lens-cloud/lens-cloud-overview?">
-  <img src="https://img.shields.io/badge/Multiplayer-Light%20Gray?color=D3D3D3" />
-</a>
-      </p>
-      <p>Sample Connected Lens project using Spectacles Sync Kit.</p>
-    </td>
- <td align="center" valign="top" width="33%">
-      <a href="#">
-        <img src="./Crop/README-ref/sample-list-crop-rounded-edges.gif" alt="crop" width="250px" />
-      </a>
-      <h3>Crop</h3>
-      <p>
-<a href="https://developers.snap.com/spectacles/about-spectacles-features/apis/experimental-apis?">
-  <img src="https://img.shields.io/badge/Experimental%20API-Light%20Gray?color=D3D3D3" />
-</a>
-<a href="https://developers.snap.com/spectacles/spectacles-frameworks/spectacles-interaction-kit/features/overview?">
-  <img src="https://img.shields.io/badge/SIK-Light%20Gray?color=D3D3D3" />
-</a>
-<a href="https://platform.openai.com/docs/guides/text-to-speech?">
-  <img src="https://img.shields.io/badge/Text%20To%20Speech-Light%20Gray?color=D3D3D3" />
-</a>
-<a href="https://platform.openai.com/docs/guides/speech-to-text?">
-  <img src="https://img.shields.io/badge/Speech%20To%20Text-Light%20Gray?color=D3D3D3" />
-</a>
-<a href="https://developers.snap.com/spectacles/about-spectacles-features/apis/camera-module?">
-  <img src="https://img.shields.io/badge/Camera%20Access-Light%20Gray?color=D3D3D3" />
-</a>
-<a href="https://developers.snap.com/spectacles/about-spectacles-features/compatability-list">
-  <img src="https://img.shields.io/badge/AI%20Vision-Light%20Gray?color=D3D3D3" />
-</a>
-<a href="https://platform.openai.com/docs/guides/text-generation?">
-  <img src="https://img.shields.io/badge/LLM-Light%20Gray?color=D3D3D3" />
-</a>
-<a href="https://platform.openai.com/docs/guides/vision?">
-  <img src="https://img.shields.io/badge/Vision-Light%20Gray?color=D3D3D3" />
-</a>
-<a href="https://developers.snap.com/spectacles/about-spectacles-features/apis/fetch?">
-  <img src="https://img.shields.io/badge/Fetch-Light%20Gray?color=D3D3D3" />
-</a>
-<a href="https://developers.snap.com/spectacles/about-spectacles-features/apis/web-view?">
-  <img src="https://img.shields.io/badge/Web%20View-Light%20Gray?color=D3D3D3" />
-</a>
-<a href="https://developers.snap.com/spectacles/about-spectacles-features/apis/gesture-module?">
-  <img src="https://img.shields.io/badge/Gesture%20Module-Light%20Gray?color=D3D3D3" />
-</a>
-      </p>
-      <p>Sample project showing how to "crop" the environment using hand gesture.</p>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" valign="top" width="33%">
-      <a href="#">
-        <img src="./Fetch/README-ref/sample-list-fetch-rounded-edges.gif" alt="fetch" width="250px" />
-      </a>
-      <h3>Fetch</h3>
-      <p>
-<a href="https://developers.snap.com/spectacles/about-spectacles-features/apis/experimental-apis?">
-  <img src="https://img.shields.io/badge/Experimental%20API-Light%20Gray?color=D3D3D3" />
-</a>
-<a href="https://developers.snap.com/spectacles/spectacles-frameworks/spectacles-interaction-kit/features/overview?">
-  <img src="https://img.shields.io/badge/SIK-Light%20Gray?color=D3D3D3" />
-</a>
-<a href="https://developers.snap.com/spectacles/about-spectacles-features/apis/fetch?">
-  <img src="https://img.shields.io/badge/Fetch-Light%20Gray?color=D3D3D3" />
-</a>
-<a href="https://developers.snap.com/spectacles/about-spectacles-features/apis/web-view?">
-  <img src="https://img.shields.io/badge/Web%20View-Light%20Gray?color=D3D3D3" />
-</a>
-      </p>
-      <p>Sample project using the Spectacles Fetch API.</p>
-    </td>
-    <td align="center" valign="top" width="33%">
-      <a href="#">
-        <img src="./High Five/README-ref/sample-list-high-five-rounded-edges.gif" alt="high-five" width="250px" />
-      </a>
-      <h3>High Five</h3>
-      <p>
-<a href="https://developers.snap.com/spectacles/spectacles-frameworks/spectacles-interaction-kit/features/overview?">
-  <img src="https://img.shields.io/badge/SIK-Light%20Gray?color=D3D3D3" />
-</a>
-<a href="https://developers.snap.com/spectacles/about-spectacles-features/connected-lenses/overview?">
-  <img src="https://img.shields.io/badge/Networking-Light%20Gray?color=D3D3D3" />
-</a>
-<a href="https://developers.snap.com/spectacles/about-spectacles-features/connected-lenses/overview?">
-  <img src="https://img.shields.io/badge/Connected%20Lenses-Light%20Gray?color=D3D3D3" />
-</a>
-<a href="https://developers.snap.com/spectacles/spectacles-frameworks/spectacles-interaction-kit/features/overview?">
-  <img src="https://img.shields.io/badge/Sync%20Kit-Light%20Gray?color=D3D3D3" />
-</a>
-<a href="https://developers.snap.com/lens-studio/features/lens-cloud/lens-cloud-overview?">
-  <img src="https://img.shields.io/badge/Multiplayer-Light%20Gray?color=D3D3D3" />
-</a>
-      </p>
-      <p>Real-time collaborative AR experience for high-five interactions.</p>
-    </td>
-    <td align="center" valign="top" width="33%">
-      <a href="#">
-        <img src="./Material Library/README-ref/sample-list-material-library-rounded-edges.gif" alt="material-library" width="250px" />
-      </a>
-      <h3>Material Library</h3>
-      <p>
-<a href="https://developers.snap.com/spectacles/spectacles-frameworks/spectacles-interaction-kit/features/overview?">
-  <img src="https://img.shields.io/badge/SIK-Light%20Gray?color=D3D3D3" />
-</a>
-<a href="https://developers.snap.com/lens-studio/features/graphics/materials/overview?">
-  <img src="https://img.shields.io/badge/Graphics%2C%20Materials%20and%20Particles-Light%20Gray?color=D3D3D3" />
-</a>
-<a href="https://developers.snap.com/lens-studio/features/graphics/materials/overview?">
-  <img src="https://img.shields.io/badge/Shaders-Light%20Gray?color=D3D3D3" />
-</a>
-<a href="https://developers.snap.com/lens-studio/features/graphics/materials/post-effects?">
-  <img src="https://img.shields.io/badge/Post%20Effects-Light%20Gray?color=D3D3D3" />
-</a>
-      </p>
-      <p>Experimental project collecting Materials tested on Spectacles.</p>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" valign="top" width="33%">
-      <a href="#">
-        <img src="./Outdoor Navigation/README-ref/sample-list-outdoor-navigation-rounded-edges.gif" alt="outdoor-navigation" width="250px" />
-      </a>
-      <h3>Outdoor Navigation</h3>
-      <p>
-<a href="https://developers.snap.com/spectacles/spectacles-frameworks/spectacles-interaction-kit/features/overview?">
-  <img src="https://img.shields.io/badge/SIK-Light%20Gray?color=D3D3D3" />
-</a>
-<a href="https://developers.snap.com/lens-studio/features/location-ar/custom-landmarker?">
-  <img src="https://img.shields.io/badge/Location%20AR-Light%20Gray?color=D3D3D3" />
-</a>
-<a href="https://developers.snap.com/spectacles/about-spectacles-features/compatability-list?">
-  <img src="https://img.shields.io/badge/Outdoor%20Navigation-Light%20Gray?color=D3D3D3" />
-</a>
-<a href="https://developers.snap.com/lens-studio/features/location-ar/map-component?">
-  <img src="https://img.shields.io/badge/Map%20Component-Light%20Gray?color=D3D3D3" />
-</a>
-<a href="https://developers.snap.com/lens-studio/features/remote-apis/snap-places-api?">
-  <img src="https://img.shields.io/badge/Places-Light%20Gray?color=D3D3D3" />
-</a>
-      </p>
-      <p>Outdoor navigation system using Map Component and Places API.</p>
-    </td>
-    <td align="center" valign="top" width="33%">
-      <a href="#">
-        <img src="./Shared Sync Controls/README-ref/sample-list-shared-sync-controls-rounded-edges.gif" alt="shared-sync-controls" width="250px" />
-      </a>
-      <h3>Shared Sync Controls</h3>
-      <p>
-<a href="https://developers.snap.com/spectacles/spectacles-frameworks/spectacles-interaction-kit/features/overview?">
-  <img src="https://img.shields.io/badge/SIK-Light%20Gray?color=D3D3D3" />
-</a>
-<a href="https://developers.snap.com/spectacles/about-spectacles-features/connected-lenses/overview?">
-  <img src="https://img.shields.io/badge/Networking-Light%20Gray?color=D3D3D3" />
-</a>
-<a href="https://developers.snap.com/spectacles/about-spectacles-features/connected-lenses/overview?">
-  <img src="https://img.shields.io/badge/Connected%20Lenses-Light%20Gray?color=D3D3D3" />
-</a>
-<a href="https://developers.snap.com/spectacles/spectacles-frameworks/spectacles-interaction-kit/features/overview?">
-  <img src="https://img.shields.io/badge/Sync%20Kit-Light%20Gray?color=D3D3D3" />
-</a>
-<a href="https://developers.snap.com/lens-studio/features/lens-cloud/lens-cloud-overview?">
-  <img src="https://img.shields.io/badge/Multiplayer-Light%20Gray?color=D3D3D3" />
-</a>
-      </p>
-      <p>Real-time collaborative AR experience for shared controls.</p>
-    </td>
-    <td align="center" valign="top" width="33%">
-      <a href="#">
-        <img src="./Spatial Persistence/README-ref/sample-list-spatial-persistance-rounded-edges.gif" alt="spatial-persistance" width="250px" />
-      </a>
-      <h3>Spatial Persistence</h3>
-      <p>
-<a href="https://developers.snap.com/spectacles/about-spectacles-features/apis/spatial-anchors?">
-  <img src="https://img.shields.io/badge/Spatial%20Anchors-Light%20Gray?color=D3D3D3" />
-</a>
-<a href="https://developers.snap.com/spectacles/spectacles-frameworks/spectacles-interaction-kit/features/overview?">
-  <img src="https://img.shields.io/badge/SIK-Light%20Gray?color=D3D3D3" />
-</a>
-<a href="https://developers.snap.com/lens-studio/features/persistent-cloud-storage/overview?">
-  <img src="https://img.shields.io/badge/Persistent%20Storage-Light%20Gray?color=D3D3D3" />
-</a>
-<a href="https://developers.snap.com/lens-studio/features/lens-cloud/lens-cloud-overview?">
-  <img src="https://img.shields.io/badge/Multiplayer-Light%20Gray?color=D3D3D3" />
-</a>
-      </p>
-      <p>Template project using Spectacles Spatial Anchor API.</p>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" valign="top" width="33%">
-      <a href="#">
-        <img src="./Throw Lab/README-ref/sample-list-throw-lab-rounded-edges.gif" alt="throw-lab" width="250px" />
-      </a>
-      <h3>Throw Lab</h3>
-      <p>
-<a href="https://developers.snap.com/spectacles/spectacles-frameworks/spectacles-interaction-kit/features/overview?">
-  <img src="https://img.shields.io/badge/SIK-Light%20Gray?color=D3D3D3" />
-</a>
-<a href="https://developers.snap.com/lens-studio/features/physics/physics-overview?">
-  <img src="https://img.shields.io/badge/Physics-Light%20Gray?color=D3D3D3" />
-</a>
-<a href="https://developers.snap.com/spectacles/about-spectacles-features/apis/gesture-module?">
-  <img src="https://img.shields.io/badge/Gesture%20Module-Light%20Gray?color=D3D3D3" />
-</a>
-      </p>
-      <p>Sample project demonstrating realistic throwing mechanics in AR.</p>
-    </td>
-    <td align="center" valign="top" width="33%">
-      <a href="#">
-        <img src="./Tic Tac Toe/README-ref/sample-list-tic-tac-toe-rounded-edges.gif" alt="tic-tac-toe" width="250px" />
-      </a>
-      <h3>Tic Tac Toe</h3>
-      <p>
-<a href="https://developers.snap.com/spectacles/spectacles-frameworks/spectacles-interaction-kit/features/overview?">
-  <img src="https://img.shields.io/badge/SIK-Light%20Gray?color=D3D3D3" />
-</a>
-<a href="https://developers.snap.com/spectacles/about-spectacles-features/connected-lenses/overview?">
-  <img src="https://img.shields.io/badge/Networking-Light%20Gray?color=D3D3D3" />
-</a>
-<a href="https://developers.snap.com/spectacles/about-spectacles-features/connected-lenses/overview?">
-  <img src="https://img.shields.io/badge/Connected%20Lenses-Light%20Gray?color=D3D3D3" />
-</a>
-<a href="https://developers.snap.com/spectacles/spectacles-frameworks/spectacles-interaction-kit/features/overview?">
-  <img src="https://img.shields.io/badge/Sync%20Kit-Light%20Gray?color=D3D3D3" />
-</a>
-<a href="https://developers.snap.com/lens-studio/features/lens-cloud/lens-cloud-overview?">
-  <img src="https://img.shields.io/badge/Multiplayer-Light%20Gray?color=D3D3D3" />
-</a>
-      </p>
-      <p>Sample Connected Lens project using Spectacles Sync Kit.</p>
-    </td>
-    <td align="center" valign="top" width="33%">
-      <a href="#">
-        <img src="./Voice Playback/README-ref/sample-list-voice-playback-rounded-edges.gif" alt="voice-playback" width="250px" />
-      </a>
-      <h3>Voice Playback</h3>
-      <p>
-<a href="https://developers.snap.com/spectacles/spectacles-frameworks/spectacles-interaction-kit/features/overview?">
-  <img src="https://img.shields.io/badge/SIK-Light%20Gray?color=D3D3D3" />
-</a>
-<a href="https://developers.snap.com/lens-studio/features/audio/playing-audio?">
-  <img src="https://img.shields.io/badge/Audio-Light%20Gray?color=D3D3D3" />
-</a>
-      </p>
-      <p>Sample project for recording and playing back audio on Spectacles.</p>
-    </td>
-  </tr>
-  <tr>
-      <td align="center" valign="top" width="33%">
-      <a href="#">
-        <img src="./Custom Locations/README-ref/scan-sample.gif" alt="custom-locations" width="250px" />
-      </a>
-      <h3>Custom Locations</h3>
-      <p>
-<a href="https://developers.snap.com/spectacles/about-spectacles-features/apis/custom-locations">
-  <img src="https://img.shields.io/badge/Location%20AR-Light%20Gray?color=D3D3D3" />
-</a>
-      </p>
-      <p>Map real life areas and create AR experiences around those locations.</p>
-    </td>
-          <td align="center" valign="top" width="33%">
-      <a href="#">
-        <img src="./Path Pioneer/README-ref/sample-list-path-pioneer-rounded-edges.gif" alt="path-pioneer" width="250px" />
-      </a>
-      <h3>Path Pioneer</h3>
-      <p>
-<a href="https://developers.snap.com/spectacles/spectacles-frameworks/spectacles-interaction-kit/features/overview?">
-  <img src="https://img.shields.io/badge/SIK-Light%20Gray?color=D3D3D3" />
-</a>
-<a href="https://developers.snap.com/lens-studio/api/lens-scripting/classes/Built-In.RayCastHit.html">
-  <img src="https://img.shields.io/badge/Raycast-Light%20Gray?color=D3D3D3" />
-</a>
-<a href="https://developers.snap.com/lens-studio/features/graphics/materials/overview">
-  <img src="https://img.shields.io/badge/Graphics%20Material%20Particles-Light%20Gray?color=D3D3D3" />
-</a>
-      </p>
-      <p>Sample project for path creation and path walking experience.</p>
-    </td>
-        </td>
-          <td align="center" valign="top" width="33%">
-      <a href="#">
-        <img src="./Spatial Image Gallery/README-ref/spatial-image-example.gif" alt="spatial-image" width="250px" />
-      </a>
-      <h3>Spatial Image Gallery</h3>
-      <p>
-<a href="https://developers.snap.com/spectacles/spectacles-frameworks/spectacles-interaction-kit/features/overview?">
-  <img src="https://img.shields.io/badge/SIK-Light%20Gray?color=D3D3D3" />
-</a>
-      </p>
-      <p>Convert your 2D images to 3D.</p>
-    </td>
-  </tr>
-</table>
+While you're outside your territory, **anyone who steps on your trail eliminates you**, and that
+includes you.
 
-## Support
+**A rival cuts your trail.** The rival walks onto one of your trail cells:
 
-If you have any questions or need assistance, please don't hesitate to reach out. Our community is here to help, and you can connect with us and ask for support [here](https://www.reddit.com/r/Spectacles/). We look forward to hearing from you and are excited to assist you on your journey!
+```
+⬜⬜⬜⬜⬜              ⬜⬜⬜⬜⬜
+⬜🟨🟨🟨⬜              ⬜⬜⬜⬜⬜
+⬜🟨⬜🟨😈    ──▶     ⬜⬜⬜😈⬜     ← you're out; all your land and trail vanish
+⬜🟩🙂🟨⬜              ⬜⬜⬜⬜⬜
+```
 
+**You cross your own trail.** You walked up, over and back down, then stepped left onto your own
+trail:
+
+```
+⬜⬜🟨🟨⬜              ⬜⬜⬜⬜⬜
+⬜⬜🟨🟨⬜              ⬜⬜⬜⬜⬜
+⬜⬜🟨🙂⬜    ──▶     ⬜⬜🙂⬜⬜     ← you stepped onto your own trail: you're out
+⬜⬜🟩⬜⬜              ⬜⬜⬜⬜⬜
+```
+
+Once you're back inside your own territory, your trail turns into land and you're safe again.
+
+### 3. Cut a rival's trail to knock them out
+
+It works the other way too. Step on a rival's trail and **they** are eliminated. All of their
+territory and trail disappears, and the cell you stepped on becomes part of your trail. Here you
+step left onto the 🟧:
+
+```
+🟦🟦🟧⬜⬜              ⬜⬜⬜⬜⬜
+🟦🟦🟧⬜⬜              ⬜⬜⬜⬜⬜
+⬜⬜🟧🙂🟩    ──▶     ⬜⬜🙂🟨🟩     ← the rival is out; now loop back home
+⬜⬜⬜🟨🟩              ⬜⬜⬜🟨🟩
+```
+
+If a rival's trail runs into **your** territory and you step on it there, the rival is out **and** your
+own trail closes into land at the same moment.
+
+### 4. Take a rival's land
+
+Walking into a rival's territory is safe. Your trail can run over their land, and any of their cells
+your loop covers or encloses become yours when you close the loop. (In the game a trail cell over
+someone's land keeps their color, with your trail on top.) Losing land doesn't eliminate the rival.
+
+```
+⬜🟨🟨🟨⬜              ⬜🟩🟩🟩⬜
+⬜🟨🟦🟨⬜              ⬜🟩🟩🟩⬜
+⬜🟨🟦🙂⬜    ──▶     ⬜🟩🟩🟩⬜     ← the enclosed 🟦 cells are now yours
+⬜🟩🟩🟩⬜              ⬜🟩🟩🙂⬜
+```
+
+### 5. Stay inside the grid
+
+The grid is 40 × 40 cells, about **80 m × 80 m**, centered where the game started. Walking off it
+eliminates you.
+
+```
+⬛⬛⬛⬛⬛
+⬛⬜⬜⬜⬜
+⬛⬜🟩🟩⬜
+⬛🙂🟨🟨⬜     ← one more step left onto ⬛ and you're out
+```
+
+The edge is only a game rule. Never cross into an unsafe area just to stay in play.
+
+### 6. Coming back after you're out
+
+When you're eliminated the screen shows **"You died!"**, and you rejoin after a **3-second
+countdown** with a new home cell where you're standing. The countdown only runs while you stand on
+open ground inside the grid:
+
+| Where you're standing | What the screen says |
+|---|---|
+| ⬜ open ground inside the grid | "Respawning in 3… 2… 1" |
+| 🟦🟧🟩 anyone's land or trail | "Move to open ground" (the countdown waits) |
+| ⬛ outside the grid | "Return to the play area" (the countdown waits) |
+
+You usually keep your color when you come back. It can change if another player took it while you
+were out.
+
+### Rules at a glance
+
+| What happens | Result |
+|---|---|
+| Walk out of your territory | You leave a trail |
+| Walk back into your territory | Your trail and everything it encloses become yours |
+| Someone (anyone, including you) steps on your trail | **You're out** |
+| You step on a rival's trail | **They're out**, and their land and trail disappear |
+| You enter a rival's land | Safe. Enclose it with your trail to take it |
+| You leave the grid | **You're out** |
+| You're out | Rejoin after 3 s on open ground inside the grid |
+| A player leaves the session | Their land and trail are cleared for everyone |
+
+---
+
+## For developers
+
+- Open [`soloPapAR/soloPapAR.esproj`](./soloPapAR/soloPapAR.esproj) in **Lens Studio 5.25**, then preview
+  in the editor or on a device. There's no command-line build.
+- This repo uses **Git LFS** for Lens Studio assets, so install it before cloning.
+- All game logic is TypeScript in `soloPapAR/Assets/GrantWork/Scripts/`. SpectaclesSyncKit
+  (networking) is unpacked in `soloPapAR/Assets/SpectaclesSyncKit.lspkg/` and carries local patches
+  marked `PapAR patch`.
+
+| Document | What it covers |
+|---|---|
+| [`soloPapAR/CLAUDE.md`](./soloPapAR/CLAUDE.md) | How the game works: architecture, networking, data flow |
+| [`soloPapAR/KNOWN_ISSUES.md`](./soloPapAR/KNOWN_ISSUES.md) | Open defects and tech debt |
+| [`soloPapAR/RELEASE.md`](./soloPapAR/RELEASE.md) | Publishing runbook and release status |
+| [`docs/terms.md`](./docs/terms.md), [`docs/privacy.md`](./docs/privacy.md) | Terms of Service and Privacy Policy, published with GitHub Pages |
+
+**Legal:** [Terms of Service](https://gjgamejam.github.io/PapAR/terms.html) ·
+[Privacy Policy](https://gjgamejam.github.io/PapAR/privacy.html) · [License](./LICENSE.md)
+
+### Other folders
+
+- [`Trailbound/`](./Trailbound): a separate, from-scratch territory-game project with its own
+  README.
+- `antiNausea/`: a separate experimental Lens Studio project.
+- `docs/`: the hosted legal documents. GitHub Pages serves this folder from the `MVP2.0Build`
+  branch.

@@ -8,7 +8,7 @@
 > detail) and mirror the change into the relevant `CLAUDE.md` section. This file lists only
 > open/documented/missing work — no "resolved" archive, to keep it scannable.
 >
-> **Last updated:** 2026-12-22
+> **Last updated:** 2026-12-27
 >
 > **Release/publishing blockers** (start screen, demo object, GenAI flag, SPK, legal docs) are tracked in
 > [`RELEASE.md`](./RELEASE.md), not here — this file stays focused on code defects.
@@ -42,11 +42,9 @@
 | NET-6 | Redundant simultaneous death-cleanup writes | 🟡 | ⬜ Open |
 | DEAD-1 | `GridClaimer` single-player pipeline dead; `updateMiniMap` colors latently broken | 🟡 | ⬜ Open |
 | DEAD-2 | `UnionFindLoopDetection` empty stub component | 🟡 | ⬜ Open |
-| DEAD-3 | Dead legacy GPS fields in `LocationTracker` | 🟡 | ⬜ Open |
 | DEAD-4 | Dead helpers `coordsToIndex` / `indexToCoords` / `lastIdx` | 🟡 | ⬜ Open |
 | TD-1 | `getData()` called every tick for nothing (post-LOG) | 🟡 | ⬜ Open |
 | TD-2 | FNV hash + coord conversion + constants duplicated across files | 🟡 | ⬜ Open |
-| TD-4 | `updateHUDText` misleading legacy param names | 🟡 | ⬜ Open |
 | TD-5 | `Array(25).fill(vec2.zero())` shares one instance | 🟡 | ⬜ Open |
 | TD-6 | `getCellDataReadOnly` has no cache TTL (unlike `getData`/`getMiniMapCells`) | 🟡 | ⬜ Open |
 | TD-7 | Magic numbers (delays, TTL, `scale/6`) uncentralized | 🟡 | ⬜ Open |
@@ -55,6 +53,7 @@
 | TD-10 | Unbounded `gridCells` subscription growth (churn fixed; 1600 ceiling remains) | 🟡 | ⬜ Open |
 | TD-15 | `updateCellValue` write-mode dispatch by description substring (writer set now larger) | 🟡 | ⬜ Open |
 | TD-16 | Local-cubes refactor untested on device; cube height + join-time build untuned | 🟠 | ⬜ Open |
+| TD-17 | Leftovers from the local-cubes refactor (`visualIDHint`, `realWorldCoords`, dead `clientID == null` guard) | 🟡 | ⬜ Open |
 | FEAT-1 | No kill on entering enemy **claimed** territory | — | ⬛ Missing |
 | FEAT-3 | No kill feed / death announcement | — | ⬛ Missing |
 
@@ -150,13 +149,6 @@
   flood-fill in `Networker.findAndFillEnclosedRegion()`).
 - **Fix hint:** Delete the file (and detach from the scene if attached).
 
-### DEAD-3 — Dead legacy GPS fields in `LocationTracker`
-- **Sev:** 🟡 Low · **Location:** `LocationTracker.ts` — `latitude`, `longitude`, `altitude`,
-  `horizontalAccuracy`, `verticalAccuracy`, `timestamp`, `locationSource`,
-  `repeatUpdateUserLocation`, `locationService`, `hasStarted`. None are read/written;
-  leftovers from a GPS-based prototype.
-- **Fix hint:** Remove all ten fields.
-
 ### DEAD-4 — Dead helpers `coordsToIndex` / `indexToCoords` / `lastIdx`
 - **Sev:** 🟡 Low · **Location:** `Networker.ts` — `lastIdx`, `coordsToIndex()`,
   `indexToCoords()`. Never called (the grid is a keyed `Map`, not a flat index).
@@ -184,14 +176,6 @@
   (derived as `height / 2` in `Networker`), `height = 40` only in `Networker`.
 - **Risk:** Any change must be made in 2–3 places; silent divergence.
 - **Fix hint:** Extract a shared `GridMath`/`PlayerId` util module.
-
-
-### TD-4 — `updateHUDText` misleading legacy param names
-- **Sev:** 🟡 Low · **Location:** `PlayerVisuals.updateHUDText(lat, long, gridx, gridy, …)`
-  is actually passed grid + world coords, not GPS. Labels in the rendered string are correct;
-  only the parameter names lie.
-- **Fix hint:** Rename params (e.g. `gridX, gridY, worldX, worldZ`) and drop the unused
-  `latOff/longOff`.
 
 ### TD-5 — `Array(25).fill(vec2.zero())` shares one instance
 - **Sev:** 🟡 Low · **Location:** `Networker.getMiniMapCells()` not-ready return — all
@@ -235,7 +219,7 @@
   memory- and CPU-constrained Spectacles device even with `showLogs = false`. Worst
   offenders: `getData()` (~10 concatenations, called *every* tick — see TD-1);
   `sendData()`; and the per-cell `onAnyChange` listener registered in `getCellProperty`
-  (~lines 146–156), which builds several strings on **every** cloud cell change and fires
+  (in `getCellProperty`, ~line 371), which builds several strings on **every** cloud cell change and fires
   heavily during bulk conversion and remote updates. (`getMiniMapCells` now touches its 25
   cells only on a redraw, not every tick — see TD-10 — so it is no longer a per-tick offender.)
   Compounds with TD-10 (more subscribed cells → more `onAnyChange` string-building).
@@ -245,7 +229,7 @@
   useless read and its ~10 concatenations. Broader form of TD-1.
 
 ### TD-10 — Unbounded `gridCells` subscription + listener growth (churn fixed; ceiling remains)
-- **Sev:** 🟡 Low · **Location:** `Networker.getCellProperty()` (~line 131), driven by
+- **Sev:** 🟡 Low · **Location:** `Networker.getCellProperty()` (~line 349), driven by
   `getMiniMapCells()`.
 - **Churn now fixed:** the minimap is event-driven (`shouldRedrawMiniMap` gate in
   `LocationTracker`), so `getMiniMapCells` → `getCellProperty` no longer runs every tick — it
@@ -262,7 +246,7 @@
 
 
 ### TD-15 — `updateCellValue` write-mode dispatch by description substring
-- **Sev:** 🟡 Low · **Location:** `Networker.updateCellValue()` (~line 318) —
+- **Sev:** 🟡 Low · **Location:** `Networker.updateCellValue()` (~line 456) —
   `description.includes("CONVERSION") || description.includes("INTERIOR")` selects
   `setValueImmediate` vs `setPendingValue`.
 - **Cost:** The human-readable log label doubles as a control-flow switch. The F0–F5 change
@@ -289,6 +273,20 @@
 - **Fix hint:** Run a two-device session (join, stake, convert, kill, leave, late join) and
   confirm the cubes match the minimap on both devices; then decide whether height needs a
   shared reference and whether the join-time build needs batching.
+
+### TD-17: Leftovers from the local-cubes refactor
+- **Sev:** 🟡 Low · **Location:** `Networker.handlePlayerDeath(ID, visualIDHint?)`, the third
+  component of the `playerDeathEvent` payload, the hint resolved in `onUserLeftSession` and
+  stored in `pendingDeathCleanups`; `realWorldCoords`, threaded through `sendData`,
+  `addStakedRegionToClaim` and both conversion chains; the `this.clientID == null` early return
+  in `LocationTracker`'s tick.
+- **Detail:** Nothing reads `visualIDHint` or `realWorldCoords` any more (they served the
+  networked-cube sweep and spawn height), and the `clientID` guard can no longer trigger since the
+  loop is started by the single `notifyOnReady` callback. Several `Networker.ts` comments still
+  describe the removed visual sweeps.
+- **Fix hint:** Remove the dead parameters and guard. Keep sending the payload's third component
+  until every client in a session runs the new build (an old client may still read it), or
+  simply leave the payload shape as is.
 
 ---
 
@@ -318,4 +316,5 @@
 | World cubes (local, drawn from the cell grid), minimap, arrow, HUD, respawn text | "`PlayerVisuals.ts`" |
 | Player identity, color cycling | "Player Identity & Color Cycling" |
 | Full open-issue prose | "Known Incomplete Areas" |
-| Submission blockers (IP, safety, metadata) | "Lens Publication — Known Submission Blockers" |
+| Submission blockers (IP, safety, metadata) | "Lens Publication — Known Submission Blockers" (current release state: `RELEASE.md` §0) |
+| Start-menu info, game-start notice, version | "`Onboarding.ts`" |

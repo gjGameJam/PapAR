@@ -4,7 +4,7 @@ title: ClaimAR Terms of Service
 
 # ClaimAR Terms of Service
 
-*Last Updated: December 25, 2026*
+*Last Updated: December 27, 2026*
 
 ## The Gist
 
@@ -54,7 +54,7 @@ ClaimAR is played by physically moving through real space while wearing AR glass
 **When you play, you agree to:**
 
 - **Choose a safe place, and check it first.** Play only in a large, open, flat area that is free of obstacles and where you have permission to be, such as an empty field. The grid stretches about 40 m (130 ft) in every direction from its starting point, so start only where all of that ground is safe, and walk the area yourself before you begin. Before you start moving, look at where the grid actually appears around you, especially if you joined a session someone else set up. Do not play near roads, traffic, parking lots, railways, bodies of water, cliffs, drop-offs, stairs, construction, or other hazards.
-- **Treat the edge of the grid as a game rule, not a safety boundary.** Leaving the grid eliminates you from the round. That doesn't mean the area just inside it is safe, and it is never a reason to keep going. Never cross into an unsafe area, or anywhere you aren't allowed to be, to stay in play, and never chase another player or their trail into one. Being eliminated only means waiting a few seconds to rejoin.
+- **Treat the edge of the grid as a game rule, not a safety boundary.** Leaving the grid eliminates you from the round. That doesn't mean the area just inside it is safe, and it is never a reason to keep going. Never cross into an unsafe area, or anywhere you aren't allowed to be, to stay in play, and never chase another player or their trail into one. Being eliminated only means a short wait: you rejoin a few seconds after you're back on open ground inside the grid.
 - **Stay aware of your surroundings at all times.** Watch where you are going, and watch out for other people, animals, vehicles, and objects. If you can't see clearly, stop moving, and stop playing.
 - **Walk, don't run.** ClaimAR is designed to be played at a walking pace. Never sprint, push, block, chase, or make physical contact with other players or bystanders. Winning a round is never worth a collision.
 - **Never play while driving, cycling, skating, riding a scooter, operating machinery, or doing anything that needs your full attention.**
